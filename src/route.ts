@@ -1,0 +1,85 @@
+import { useSyncExternalStore } from 'react'
+import * as classical from './classical/calc.ts'
+import * as ephemeris from './ephemeris/calc.ts'
+import { DEFAULT_PLACE, PLACES } from './ephemeris/places.ts'
+
+export type Method = 'classical' | 'ephemeris'
+export const YEARS: Record<Method, [number, number]> = {
+  classical: [classical.MIN_YEAR, classical.MAX_YEAR],
+  ephemeris: [ephemeris.MIN_YEAR, ephemeris.MAX_YEAR],
+}
+
+/** The number inputs, with their address name, default and largest value. */
+export const LIMITS = {
+  limit: { param: 'limit', initial: classical.DEFAULT_LIMIT, max: 13 },
+  altitude: { param: 'alt', initial: ephemeris.MABIMS.altitude, max: 12 },
+  elongation: { param: 'elong', initial: ephemeris.MABIMS.elongation, max: 15 },
+} as const
+export type LimitName = keyof typeof LIMITS
+
+/**
+ * The page is kept in the address, so any result can be bookmarked:
+ * #/1448/9?limit=6 or #/1448/calendar for Classical, #/ephemeris/1448/9?place=medan for Ephemeris.
+ */
+export interface Route extends Record<LimitName, number> {
+  method: Method
+  year: number
+  place: string
+  /**
+   * 1-12, 13 for Muharram of the next year, 'all' for every month, 'calendar' for the year on one
+   * page, 'wall' for the wall calendar, or nothing for the year report.
+   */
+  page?: number | 'all' | 'calendar' | 'wall'
+}
+
+export const validYear = (method: Method, y: number) =>
+  Number.isInteger(y) && y >= YEARS[method][0] && y <= YEARS[method][1]
+export const validLimit = (name: LimitName, n: number) =>
+  Number.isFinite(n) && n >= 0 && n <= LIMITS[name].max
+
+export function parseRoute(hash: string): Route {
+  const [path, query] = hash.replace(/^#\/?/, '').split('?')
+  const parts = path.split('/')
+  const method: Method = parts[0] === 'ephemeris' ? 'ephemeris' : 'classical'
+  if (method === 'ephemeris') parts.shift()
+  const params = new URLSearchParams(query)
+  const read = (name: LimitName) => {
+    const text = params.get(LIMITS[name].param)
+    return text && validLimit(name, Number(text)) ? Number(text) : LIMITS[name].initial
+  }
+  const year = Number(parts[0])
+  const month = Number(parts[1])
+  const page = (['all', 'calendar', 'wall'] as const).find((p) => p === parts[1])
+  return {
+    method,
+    year: validYear(method, year) ? year : 1448,
+    place: PLACES.find((p) => p.id === params.get('place'))?.id ?? DEFAULT_PLACE.id,
+    limit: read('limit'),
+    altitude: read('altitude'),
+    elongation: read('elongation'),
+    page: page ?? (Number.isInteger(month) && month >= 1 && month <= 13 ? month : undefined),
+  }
+}
+
+export function toHash(route: Route) {
+  const params = new URLSearchParams()
+  if (route.place !== DEFAULT_PLACE.id) params.set('place', route.place)
+  for (const name of Object.keys(LIMITS) as LimitName[])
+    if (route[name] !== LIMITS[name].initial) params.set(LIMITS[name].param, String(route[name]))
+  const query = params.size ? `?${params}` : ''
+  const prefix = route.method === 'ephemeris' ? 'ephemeris/' : ''
+  return `#/${prefix}${route.year}${route.page ? `/${route.page}` : ''}${query}`
+}
+
+/** The same page in the other method, moved to the nearest year that method covers. */
+export function withMethod(route: Route, method: Method): Route {
+  const [min, max] = YEARS[method]
+  return { ...route, method, year: Math.min(max, Math.max(min, route.year)) }
+}
+
+const subscribe = (fn: () => void) => {
+  window.addEventListener('hashchange', fn)
+  return () => window.removeEventListener('hashchange', fn)
+}
+export const useRoute = () =>
+  parseRoute(useSyncExternalStore(subscribe, () => window.location.hash))

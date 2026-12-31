@@ -1,0 +1,77 @@
+# Hisab Hijriah
+
+A web app that works out when each Hijri month starts. It runs entirely in the browser and has
+two methods:
+
+- **Classical** (hisab taqribi), from `cariburujbulan-corrected.xlsx`, for 1392 to 1480 H
+- **Ephemeris**, following the steps of Kemenag's *Ephemeris Hisab Rukyat*, for 1000 to 1600 H.
+  The sun and moon data are **calculated by the app, not official Kemenag data**.
+
+## Run it
+
+```
+npm install
+npm run dev
+```
+
+`npm test` checks the calculation, and `npm run build` makes the files to publish in `dist/`.
+
+## Pages
+
+| Address | Page |
+|---|---|
+| `#/1448` | Year report, like sheet `Tahunan` |
+| `#/1448/calendar` | The year on one A4 page, with important days |
+| `#/1448/wall` | Wall calendar, 12 A4 pages with the moon and Javanese market days |
+| `#/1448/9` | One month's working, like sheet `TABEL` (13 is Muharram of the next year) |
+| `#/1448/all` | All 13 workings, to save as one PDF |
+
+Add `?limit=5` to use another visibility limit. The default is 7, as in the workbook.
+
+Ephemeris pages start with `#/ephemeris/`, for example `#/ephemeris/1448/9`. Their options are
+`place` (default `jakarta`), `alt` (minimum height, default 3) and `elong` (minimum elongation,
+default 6.4). The defaults are the MABIMS criteria.
+
+## Where things are
+
+- `src/classical/calc.ts`: the calculation
+- `src/classical/sheet.ts`: every number on sheet `TABEL`, keyed by its cell
+- `src/classical/tables.json`: tables 1 to 7, exported from sheet `Jadwal`
+- `src/classical/fixtures/`: values read from Excel, used by the tests
+- `src/ephemeris/positions.ts`: hourly sun and moon data, from the `astronomy-engine` package
+- `src/ephemeris/calc.ts`: the Ephemeris steps
+- `src/ephemeris/places.ts`: the cities. Add a line to add a city
+- `src/ephemeris/hilal.ts` and `src/ui/Hilal.tsx`: direction, position and shape of the crescent
+- `src/calendar.ts`: calendar months, important days, market days and moon shapes for both methods
+- `src/i18n.ts`: Indonesian and English text, and all date and number formats
+- `src/i18n.ar.ts`: Arabic text. The app switches to right-to-left when Arabic is chosen
+
+## Changing a table value
+
+Edit the workbook's `Jadwal` sheet, save it, then run:
+
+```
+python scripts/export-tables.py ../cariburujbulan-corrected.xlsx
+npm test
+```
+
+The tests compare against the old Excel results, so they fail for the months the change affects.
+Check those months in Excel before updating the fixtures.
+
+Three values were inferred from their neighbours and still need checking against the printed
+tables: `K67` (17), `T115` (1) and `U100` (35).
+
+## How exact each method is
+
+**Ephemeris.** For 1448 H, conjunctions are within 10 seconds of NASA JPL Horizons, heights within
+30 arc seconds, and conjunctions within 5 seconds of the times BMKG published. Far from today the
+earth's rotation is less certain, so times can be off by more than a minute. The height compared
+with the limit is to the moon's centre, seen from the place, without refraction. The horizon is at
+sea level. Official decisions consider all of Indonesia, not one city.
+
+The hilal drawings use Ephemeris positions for both methods, because the classical tables give no
+direction. Classical pages say so and always use Jakarta. The best time to look is sunset plus 4/9
+of the time the moon stays up.
+
+**Classical.** Compared with real new moons, conjunctions average about 1 hour early and are at most about
+2.5 hours off. The crescent height is a rough rule and is usually too high.
