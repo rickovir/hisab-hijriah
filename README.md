@@ -16,6 +16,12 @@ npm run dev
 
 `npm test` checks the calculation, and `npm run build` makes the files to publish in `dist/`.
 
+## Publish it
+
+`render.yaml` has the settings for a free static site on [Render](https://render.com). In the Render
+Dashboard, choose New > Blueprint and pick this repository. After that, every push to `main` is
+tested, built and published. If a test fails, the version already online stays.
+
 ## Pages
 
 | Address | Page |

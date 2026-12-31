@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Settings for hosting on Render: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    runtime: static
+    name: hisab-hijriah
+    branch: main
+    autoDeployTrigger: commit
+    # A failing test stops the build, so the version already online stays.
+    buildCommand: npm ci && npm test && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # The build command installs the packages itself.
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    headers:
+      # The names of these files change with their content, so browsers can keep them.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
