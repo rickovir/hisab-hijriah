@@ -75,3 +75,7 @@ of the time the moon stays up.
 
 **Classical.** Compared with real new moons, conjunctions average about 1 hour early and are at most about
 2.5 hours off. The crescent height is a rough rule and is usually too high.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
