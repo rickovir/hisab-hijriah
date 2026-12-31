@@ -20,6 +20,7 @@ export type LimitName = keyof typeof LIMITS
 /**
  * The page is kept in the address, so any result can be bookmarked:
  * #/1448/9?limit=6 or #/1448/calendar for Classical, #/ephemeris/1448/9?place=medan for Ephemeris.
+ * An empty address is the landing page.
  */
 export interface Route extends Record<LimitName, number> {
   method: Method
@@ -27,9 +28,9 @@ export interface Route extends Record<LimitName, number> {
   place: string
   /**
    * 1-12, 13 for Muharram of the next year, 'all' for every month, 'calendar' for the year on one
-   * page, 'wall' for the wall calendar, or nothing for the year report.
+   * page, 'wall' for the wall calendar, 'home' for the landing page, or nothing for the year report.
    */
-  page?: number | 'all' | 'calendar' | 'wall'
+  page?: number | 'all' | 'calendar' | 'wall' | 'home'
 }
 
 export const validYear = (method: Method, y: number) =>
@@ -37,11 +38,15 @@ export const validYear = (method: Method, y: number) =>
 export const validLimit = (name: LimitName, n: number) =>
   Number.isFinite(n) && n >= 0 && n <= LIMITS[name].max
 
+export const HOME = '#/'
+
 export function parseRoute(hash: string): Route {
   const [path, query] = hash.replace(/^#\/?/, '').split('?')
+  const home = path === ''
   const parts = path.split('/')
-  const method: Method = parts[0] === 'ephemeris' ? 'ephemeris' : 'classical'
-  if (method === 'ephemeris') parts.shift()
+  // The landing page leads into Ephemeris.
+  const method: Method = home || parts[0] === 'ephemeris' ? 'ephemeris' : 'classical'
+  if (parts[0] === 'ephemeris') parts.shift()
   const params = new URLSearchParams(query)
   const read = (name: LimitName) => {
     const text = params.get(LIMITS[name].param)
@@ -49,7 +54,7 @@ export function parseRoute(hash: string): Route {
   }
   const year = Number(parts[0])
   const month = Number(parts[1])
-  const page = (['all', 'calendar', 'wall'] as const).find((p) => p === parts[1])
+  const page = home ? 'home' : (['all', 'calendar', 'wall'] as const).find((p) => p === parts[1])
   return {
     method,
     year: validYear(method, year) ? year : 1448,
@@ -62,6 +67,7 @@ export function parseRoute(hash: string): Route {
 }
 
 export function toHash(route: Route) {
+  if (route.page === 'home') return HOME
   const params = new URLSearchParams()
   if (route.place !== DEFAULT_PLACE.id) params.set('place', route.place)
   for (const name of Object.keys(LIMITS) as LimitName[])

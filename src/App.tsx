@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { LangContext, LANGS, translator, type Lang } from './i18n.ts'
-import { toHash, useRoute } from './route.ts'
+import { HOME_TEXT } from './home/text.ts'
+import { HOME, useRoute } from './route.ts'
 import { CalendarPage } from './ui/CalendarPage.tsx'
 import { ClassicalView } from './ui/ClassicalView.tsx'
 import { Controls } from './ui/Controls.tsx'
 import { EphemerisView } from './ui/EphemerisView.tsx'
+import { Home } from './ui/Home.tsx'
 import { MonthNav, Tabs } from './ui/Tabs.tsx'
 import { Today } from './ui/Today.tsx'
 
@@ -25,16 +27,19 @@ export default function App() {
   const { page, method, year } = route
   const isCalendar = page === 'calendar' || page === 'wall'
 
-  const title = !page
-    ? t.yearTitle(year)
-    : isCalendar
-      ? t.calendarTitle(year)
-      : page === 'all'
-        ? t.allTitle(year)
-        : `${t.monthName(page === 13 ? 1 : page)} ${t.hijri(page === 13 ? year + 1 : year)}`
+  const title =
+    page === 'home'
+      ? HOME_TEXT[lang].title
+      : !page
+        ? t.yearTitle(year)
+        : isCalendar
+          ? t.calendarTitle(year)
+          : page === 'all'
+            ? t.allTitle(year)
+            : `${t.monthName(page === 13 ? 1 : page)} ${t.hijri(page === 13 ? year + 1 : year)}`
 
   // The page title is also the suggested file name when saving a PDF.
-  const fileTitle = `${title} - ${t.methods[method]}`
+  const fileTitle = `${title} - ${page === 'home' ? t.app : t.methods[method]}`
   useEffect(() => {
     document.title = fileTitle
     document.documentElement.lang = lang
@@ -60,7 +65,7 @@ export default function App() {
       <style>{`@page { size: A4 ${landscape ? 'landscape' : 'portrait'}; margin: ${isCalendar ? 10 : 12}mm; }`}</style>
       <header className="bar no-print">
         <div className="bar-in">
-          <a className="brand" href={toHash({ ...route, page: undefined })}>
+          <a className="brand" href={HOME}>
             {t.app}
           </a>
           <Today route={route} />
@@ -73,14 +78,20 @@ export default function App() {
           </div>
         </div>
       </header>
-      <div className="toolbar no-print">
-        <Controls route={route} />
-      </div>
-      <main>
-        <Tabs route={route} />
-        {page && !isCalendar && <MonthNav route={route} />}
-        <View route={route} title={title} />
-      </main>
+      {page === 'home' ? (
+        <Home route={route} />
+      ) : (
+        <>
+          <div className="toolbar no-print">
+            <Controls route={route} />
+          </div>
+          <main>
+            <Tabs route={route} />
+            {page && !isCalendar && <MonthNav route={route} />}
+            <View route={route} title={title} />
+          </main>
+        </>
+      )}
     </LangContext>
   )
 }

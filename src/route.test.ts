@@ -14,9 +14,16 @@ it('keeps addresses stable when read and written again', () => {
 })
 
 it('falls back to safe values', () => {
-  expect(toHash(parseRoute(''))).toBe('#/1448')
+  expect(toHash(parseRoute('#/nothing'))).toBe('#/1448')
   expect(toHash(parseRoute('#/1300/99?limit=-1'))).toBe('#/1448')
   expect(toHash(parseRoute('#/ephemeris/99999?place=nowhere&alt=x'))).toBe('#/ephemeris/1448')
+})
+
+it('opens the landing page for an empty address', () => {
+  for (const hash of ['', '#', '#/']) {
+    expect(parseRoute(hash)).toMatchObject({ page: 'home', method: 'ephemeris' })
+    expect(toHash(parseRoute(hash))).toBe('#/')
+  }
 })
 
 it('moves to a covered year when the method changes', () => {

@@ -20,6 +20,7 @@ npm run dev
 
 | Address | Page |
 |---|---|
+| `#/` or empty | Landing page: what the app is, how to use it, verses and hadiths, questions |
 | `#/1448` | Year report, like sheet `Tahunan` |
 | `#/1448/calendar` | The year on one A4 page, with important days |
 | `#/1448/wall` | Wall calendar, 12 A4 pages with the moon and Javanese market days |
@@ -42,9 +43,22 @@ default 6.4). The defaults are the MABIMS criteria.
 - `src/ephemeris/calc.ts`: the Ephemeris steps
 - `src/ephemeris/places.ts`: the cities. Add a line to add a city
 - `src/ephemeris/hilal.ts` and `src/ui/Hilal.tsx`: direction, position and shape of the crescent
+- `src/ui/Home.tsx` and `src/ui/HomeSky.tsx`: the landing page and its sky drawings
+- `src/ui/MovingSky.tsx` and `src/ui/useSeen.ts`: the crescent's movement to moonset, and starting motion when a part is in view
+- `src/home/text.ts`: the landing page's text in all three languages
+- `src/home/dalil.ts`: the verses and hadiths, with sources, grades, numbering and short meanings
+- `src/home/next.ts`: finds the next Ramadan, Shawwal or Dhu al-Hijjah for the landing page
 - `src/calendar.ts`: calendar months, important days, market days and moon shapes for both methods
 - `src/i18n.ts`: Indonesian and English text, and all date and number formats
 - `src/i18n.ar.ts`: Arabic text. The app switches to right-to-left when Arabic is chosen
+
+## Verses and hadiths
+
+The Arabic was copied from quran.com and an open hadith database, and compared with other sources.
+`src/home/dalil.ts` says which. The meanings are short summaries written for this app, not a
+published translation or a ruling. A knowledgeable person should still review them, and a fluent
+reader should review the Arabic interface text. The page presents the different views on sighting and
+calculation without choosing one.
 
 ## Changing a table value
 
@@ -78,4 +92,8 @@ of the time the moon stays up.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The photos in `src/home/photos/` are not covered by it. They are used
+under the [Unsplash License](https://unsplash.com/license):
+
+- `crescent-*.webp`: [Moonset](https://unsplash.com/photos/photo-of-crescent-moon-over-trees-at-night-a7fr9EcQRw0) by Terry Richmond
+- `mosque-*.webp`: [Mosque with green domes at dusk](https://unsplash.com/photos/brown-concrete-mosque-surrounded-by-trees-during-sunset-8tzj2c0MPNk) by Giovanni Alfarizi

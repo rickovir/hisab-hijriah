@@ -9,7 +9,7 @@ const WIDTH = 680
 /** Smallest distance between two labels, enough for the larger text on a phone. */
 const LABEL_GAP = 26
 
-function Crescent({ x, y, r, lit, tilt, thin }: { x: number; y: number; r: number; lit: number; tilt: number; thin: number }) {
+export function Crescent({ x, y, r, lit, tilt, thin }: { x: number; y: number; r: number; lit: number; tilt: number; thin: number }) {
   // A real young crescent is too thin to print, so it never gets thinner than `thin`.
   const inner = r - Math.max(thin, 2 * r * lit)
   return (
@@ -17,6 +17,38 @@ function Crescent({ x, y, r, lit, tilt, thin }: { x: number; y: number; r: numbe
       <circle r={r} className="moon-dark" />
       <path className="moon-lit" d={`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${inner} ${r} 0 0 0 0 ${-r}Z`} />
     </g>
+  )
+}
+
+/** Where the sun and the crescent stand, seen from above with north at the top. */
+export function Compass({ sky, label }: { sky: Sky; label: string }) {
+  const h = useT().hilal
+  const at = (azimuth: number, r: number) =>
+    [100 + r * Math.sin((azimuth * Math.PI) / 180), 100 - r * Math.cos((azimuth * Math.PI) / 180)] as const
+  const [sunX, sunY] = at(sky.sunAzimuth, 70)
+  const [moonX, moonY] = at(sky.moonAzimuth, 58)
+  const { up } = hilalView(sky)
+  return (
+    <svg viewBox="0 0 200 200" direction="ltr" role="img" aria-label={label}>
+      <circle className="ring" cx="100" cy="100" r="74" />
+      <text x="100" y="17" textAnchor="middle">{h.north}</text>
+      <text x="188" y="105" textAnchor="middle">{h.east}</text>
+      <text x="100" y="194" textAnchor="middle">{h.south}</text>
+      <text x="12" y="105" textAnchor="middle">{h.west}</text>
+      <line className="to-sun" x1="100" y1="100" x2={sunX} y2={sunY} />
+      <circle className="sun-disc" cx={sunX} cy={sunY} r="6" />
+      {up && (
+        <g className="needle">
+          <line className="to-moon" x1="100" y1="100" x2={moonX} y2={moonY} />
+          <path
+            className="head"
+            d="M14 0L-2 -7V7Z"
+            transform={`translate(${moonX} ${moonY}) rotate(${sky.moonAzimuth - 90})`}
+          />
+        </g>
+      )}
+      <circle className="head" cx="100" cy="100" r="4" />
+    </svg>
   )
 }
 
@@ -69,12 +101,6 @@ export function Hilal({ sky, month, start, limit, borrowed }: Props) {
   for (let i = heights.length - 2; i >= 0; i--)
     heights[i] = Math.min(heights[i], heights[i + 1] - LABEL_GAP)
   const labels = points.map((p, i) => ({ ...p, y: heights[i] }))
-
-  // The compass
-  const at = (azimuth: number, r: number) =>
-    [100 + r * Math.sin((azimuth * Math.PI) / 180), 100 - r * Math.cos((azimuth * Math.PI) / 180)] as const
-  const [sunX, sunY] = at(sky.sunAzimuth, 70)
-  const [moonX, moonY] = at(sky.moonAzimuth, 58)
 
   const say = !v.up ? h.set : Math.abs(v.fromWest) < 0.5 ? h.faceWest : h.face(deg(Math.abs(v.fromWest)), v.fromWest > 0)
   const facts = [
@@ -175,26 +201,7 @@ export function Hilal({ sky, month, start, limit, borrowed }: Props) {
       <div className={v.up ? 'hilal-more' : 'hilal-more no-shape'}>
         <section>
           <h3>{h.compass}</h3>
-          <svg viewBox="0 0 200 200" direction="ltr" role="img" aria-label={say}>
-            <circle className="ring" cx="100" cy="100" r="74" />
-            <text x="100" y="17" textAnchor="middle">{h.north}</text>
-            <text x="188" y="105" textAnchor="middle">{h.east}</text>
-            <text x="100" y="194" textAnchor="middle">{h.south}</text>
-            <text x="12" y="105" textAnchor="middle">{h.west}</text>
-            <line className="to-sun" x1="100" y1="100" x2={sunX} y2={sunY} />
-            <circle className="sun-disc" cx={sunX} cy={sunY} r="6" />
-            {v.up && (
-              <>
-                <line className="to-moon" x1="100" y1="100" x2={moonX} y2={moonY} />
-                <path
-                  className="head"
-                  d="M14 0L-2 -7V7Z"
-                  transform={`translate(${moonX} ${moonY}) rotate(${sky.moonAzimuth - 90})`}
-                />
-              </>
-            )}
-            <circle className="head" cx="100" cy="100" r="4" />
-          </svg>
+          <Compass sky={sky} label={say} />
         </section>
         {v.up && (
           <section>
