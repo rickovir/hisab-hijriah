@@ -5,7 +5,9 @@
 A web app that works out when each Hijri month starts. It runs entirely in the browser and has
 two methods:
 
-- **Classical** (hisab taqribi), from `cariburujbulan-corrected.xlsx`, for 1392 to 1480 H
+- **Classical** (hisab taqribi), from `cariburujbulan-corrected.xlsx`, for 1392 to 1480 H. The
+  calculation follows *Sullam an-Nayyirain* by Guru Muhammad Mansur (1925), and the default limit
+  of 7° follows Habib Utsman bin Yahya. Guru Mansur himself accepted sightings below 7°
 - **Ephemeris**, following the steps of Kemenag's *Ephemeris Hisab Rukyat*, for 1000 to 1600 H.
   The sun and moon data are **calculated by the app, not official Kemenag data**.
 
@@ -61,6 +63,7 @@ Ephemeris has this page, because the classical tables give no positions per city
 - `src/ui/MovingSky.tsx` and `src/ui/useSeen.ts`: the crescent's movement to moonset, and starting motion when a part is in view
 - `src/home/text.ts`: the landing page's text in all three languages
 - `src/home/dalil.ts`: the verses and hadiths, with sources, grades, numbering and short meanings
+- `src/home/methods.ts`: sources for the two methods, and the example that compares their heights
 - `src/home/next.ts`: finds the next Ramadan, Shawwal or Dhu al-Hijjah for the landing page
 - `src/calendar.ts`: calendar months, important days, market days and moon shapes for both methods
 - `src/i18n.ts`: Indonesian and English text, and all date and number formats

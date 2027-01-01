@@ -18,9 +18,31 @@ const id = {
 
   aboutTitle: 'Dua cara menghitung, satu aplikasi',
   about: 'Hisab Hijriah menghitung kapan setiap bulan Hijriah dimulai. Anda bisa memakai dua metode dan membandingkan hasilnya.',
-  classical: 'Hisab taqribi dengan tabel, seperti yang dihitung dengan tangan. Hasilnya perkiraan, dan setiap angkanya bisa ditelusuri.',
-  ephemeris: 'Menghitung posisi matahari dan bulan untuk 18 kota di Indonesia. Batas awalnya mengikuti kriteria MABIMS: tinggi hilal 3° dan elongasi 6,4°.',
+  facts: { calc: 'Cara hitung', limit: 'Batas', why: 'Alasan batas' },
+  methods: {
+    classical: {
+      calc: 'Mengikuti kitab Sullam an-Nayyirain karya Guru Muhammad Mansur dari Jembatan Lima, Jakarta (1344 H / 1925 M). Angkanya dijumlahkan dari tabel, seperti hisab dengan tangan. Tinggi hilal adalah setengah dari lama waktu antara ijtimak dan magrib: 12 jam menjadi 6°.',
+      limit: '7°, mengikuti Habib Utsman bin Yahya, Mufti Betawi (1822–1913), dalam Tamyiz al-Haqq dan Iqazh an-Niyam.',
+      why: 'Menurut beliau, di bawah 7° hilal terlalu kecil dan terlalu dekat dengan matahari, sehingga kesaksian melihatnya tidak diterima. Dalam sebagian keadaan, hilal baru terlihat pada 8° atau lebih.',
+    },
+    ephemeris: {
+      calc: 'Menghitung posisi matahari dan bulan untuk 18 kota di Indonesia, mengikuti langkah Ephemeris Hisab Rukyat dari Kemenag. Datanya dihitung oleh aplikasi, bukan data resmi Kemenag.',
+      limit: 'Tinggi 3° dan elongasi 6,4°. Ini kriteria MABIMS: kesepakatan menteri agama Brunei Darussalam, Indonesia, Malaysia, dan Singapura. Kemenag memakainya sejak 2022.',
+      why: 'Batas sebelumnya adalah tinggi 2°, elongasi 3°, dan umur bulan 8 jam. Pada batas itu sabit masih sangat tipis dan sulit dilihat. Angka 6,4° berasal dari catatan rukyat jangka panjang yang dikaji Odeh (2006).',
+    },
+  },
   range: (a: number, b: number) => `Tahun ${a} sampai ${b} H`,
+
+  compareTitle: 'Mengapa 7° dan 3° tidak bisa dibandingkan langsung',
+  compare: [
+    'Kedua batas itu dipakai pada hitungan yang berbeda. Metode tabel biasanya memberi tinggi hilal yang lebih besar. Untuk tahun 1440 sampai 1460 H di Jakarta, hasilnya rata-rata 2,3° lebih tinggi daripada Ephemeris di aplikasi ini.',
+    'Ulama juga berbeda pendapat tentang 7°. Guru Mansur sendiri berpendapat bahwa hilal bisa dilihat di bawah 7°. Karena itu hitungan dan batasnya disebut terpisah di sini, dan Anda bisa mengubah batasnya.',
+  ],
+  compareExample: (month: string) => `Tinggi hilal ${month} di Jakarta, pada malam yang sama`,
+  limitAt: (deg: string) => `batas ${deg}`,
+  sourcesTitle: 'Sumber penjelasan metode',
+  sourcesNote: 'Kitab aslinya belum kami baca langsung. Penjelasan di atas diambil dari kajian dan kutipan berikut.',
+  sources: { sullam: 'Sullam an-Nayyirain', seven: 'Batas 7°', mabims: 'Kriteria MABIMS' },
 
   howTitle: 'Cara memakai',
   steps: [
@@ -56,7 +78,8 @@ const id = {
     ['Apakah hasilnya resmi?', 'Tidak. Semua hasil dihitung oleh aplikasi ini dan bukan data resmi Kemenag. Untuk puasa, Idul Fitri, dan Idul Adha, ikuti pengumuman resmi.'],
     ['Mengapa tanggalnya bisa berbeda dari kalender lain?', 'Setiap kalender bisa memakai metode, batas, dan lokasi yang berbeda. Aplikasi ini menghitung untuk satu kota, sedangkan penetapan resmi di Indonesia melihat seluruh wilayah.'],
     ['Metode mana yang sebaiknya saya pakai?', 'Pakai Ephemeris untuk melihat posisi hilal yang lebih teliti. Pakai Klasik untuk mempelajari atau memeriksa hisab dengan tabel.'],
-    ['Apa arti 3° dan 6,4°?', 'Ini kriteria MABIMS. Saat magrib, tinggi hilal minimal 3° di atas ufuk, dan jarak sudut bulan dari matahari (elongasi) minimal 6,4°. Di aplikasi ini, tinggi diukur dari pusat bulan tanpa refraksi.'],
+    ['Mengapa batas metode Klasik 7°?', 'Batas ini mengikuti pendapat Habib Utsman bin Yahya. Lembar kerja asal aplikasi ini mengalikan tinggi hilal dengan 1°05′ sebelum membandingkannya dengan 7, dan aplikasi mengikutinya. Jadi pada tinggi hilalnya sendiri, batas itu sekitar 6°28′. Anda bisa mengubah batas di bagian pengaturan.'],
+    ['Apa arti 3° dan 6,4°?', 'Ini kriteria MABIMS. Saat magrib, tinggi hilal minimal 3° di atas ufuk, dan jarak sudut bulan dari matahari (elongasi) minimal 6,4°. Di aplikasi ini, tinggi diukur ke pusat bulan tanpa refraksi, dan elongasi dihitung dari pusat bumi.'],
     ['Seberapa teliti hasilnya?', 'Untuk 1448 H, waktu ijtimak Ephemeris berbeda paling banyak 10 detik dari data NASA JPL, dan tingginya paling banyak 30 detik busur. Metode Klasik adalah perkiraan: ijtimaknya rata-rata sekitar 1 jam lebih awal dan bisa meleset sampai sekitar 2,5 jam.'],
     ['Mengapa tanggal Hijriah dimulai saat magrib?', 'Dalam penanggalan Hijriah, malam datang sebelum siangnya. Jadi 1 Ramadhan sudah dimulai pada magrib hari sebelumnya. Tanggal di laporan adalah siang pertamanya.'],
     ['Bisakah saya mengganti kota atau batasnya?', 'Bisa. Di metode Ephemeris, pilih salah satu dari 18 kota dan ubah tinggi atau elongasi minimalnya. Alamat halaman ikut berubah, jadi Anda bisa menyimpan atau membagikannya.'],
@@ -89,9 +112,31 @@ const en: HomeText = {
 
   aboutTitle: 'Two methods, one app',
   about: 'Hijri Calculator works out when each Hijri month begins. You can use two methods and compare the results.',
-  classical: 'Hisab taqribi: calculation from tables, as it is done by hand. The result is an estimate, and you can follow every number.',
-  ephemeris: 'Calculates the positions of the sun and moon for 18 Indonesian cities. The starting limits are the MABIMS criteria: crescent height 3° and elongation 6.4°.',
+  facts: { calc: 'How it calculates', limit: 'Limit', why: 'Reason for the limit' },
+  methods: {
+    classical: {
+      calc: 'Follows the book Sullam an-Nayyirain by Guru Muhammad Mansur of Jembatan Lima, Jakarta (1344 H / 1925 CE). The numbers are added up from tables, as it is done by hand. The crescent height is half the time between the conjunction and sunset: 12 hours gives 6°.',
+      limit: '7°, following Habib Uthman bin Yahya, Mufti of Batavia (1822–1913), in Tamyiz al-Haqq and Iqazh an-Niyam.',
+      why: 'In his view, below 7° the crescent is too small and too close to the sun, so testimony of seeing it is not accepted. In some conditions it is only visible at 8° or more.',
+    },
+    ephemeris: {
+      calc: 'Calculates the positions of the sun and moon for 18 Indonesian cities, following the steps of Kemenag’s Ephemeris Hisab Rukyat. The data are calculated by the app and are not official Kemenag data.',
+      limit: 'Height 3° and elongation 6.4°. These are the MABIMS criteria, agreed by the religious affairs ministers of Brunei Darussalam, Indonesia, Malaysia and Singapore. Kemenag has used them since 2022.',
+      why: 'The earlier limits were height 2°, elongation 3° and a moon age of 8 hours. At those limits the crescent is still very thin and hard to see. The figure 6.4° comes from long-term sighting records studied by Odeh (2006).',
+    },
+  },
   range: (a, b) => `Years ${a} to ${b} H`,
+
+  compareTitle: 'Why 7° and 3° cannot be compared directly',
+  compare: [
+    'The two limits belong to different calculations. The table method usually gives a greater crescent height. For the years 1440 to 1460 H in Jakarta, it is on average 2.3° higher than Ephemeris in this app.',
+    'Scholars also differ about 7°. Guru Mansur himself held that the crescent can be seen below 7°. That is why the calculation and the limit are credited separately here, and you can change the limit.',
+  ],
+  compareExample: (month) => `Crescent height for ${month} in Jakarta, on the same evening`,
+  limitAt: (deg) => `limit ${deg}`,
+  sourcesTitle: 'Sources for the methods',
+  sourcesNote: 'We have not read the original books directly. The explanation above comes from these studies and the passages they quote.',
+  sources: { sullam: 'Sullam an-Nayyirain', seven: 'The 7° limit', mabims: 'The MABIMS criteria' },
 
   howTitle: 'How to use it',
   steps: [
@@ -127,7 +172,8 @@ const en: HomeText = {
     ['Are the results official?', 'No. All results are calculated by this app and are not official Kemenag data. For fasting, Eid al-Fitr and Eid al-Adha, follow the official announcement.'],
     ['Why can the date differ from another calendar?', 'Calendars can use different methods, limits and locations. This app calculates for one city, while official decisions in Indonesia consider the whole country.'],
     ['Which method should I use?', 'Use Ephemeris for a more exact position of the crescent. Use Classical to study or check calculation from tables.'],
-    ['What do 3° and 6.4° mean?', 'These are the MABIMS criteria. At sunset the crescent must be at least 3° above the horizon, and the angle between the moon and the sun (elongation) at least 6.4°. In this app the height is measured to the centre of the moon, without refraction.'],
+    ['Why is the Classical limit 7°?', 'It follows the view of Habib Uthman bin Yahya. The worksheet this app is based on multiplies the crescent height by 1°05′ before comparing it with 7, and the app does the same. So on the height itself the limit is about 6°28′. You can change the limit in the settings.'],
+    ['What do 3° and 6.4° mean?', 'These are the MABIMS criteria. At sunset the crescent must be at least 3° above the horizon, and the angle between the moon and the sun (elongation) at least 6.4°. In this app the height is measured to the centre of the moon, without refraction, and the elongation is taken from the centre of the earth.'],
     ['How exact is it?', 'For 1448 H, Ephemeris conjunctions are within 10 seconds of NASA JPL data, and heights within 30 arc seconds. The Classical method is an estimate: conjunctions average about 1 hour early and can be off by up to about 2.5 hours.'],
     ['Why does a Hijri date begin at sunset?', 'In the Hijri calendar the night comes before its day. So 1 Ramadan begins at sunset the evening before. The date in the report is the first daytime.'],
     ['Can I change the city or the limits?', 'Yes. In the Ephemeris method, choose one of 18 cities and change the minimum height or elongation. The page address changes too, so you can save or share it.'],
@@ -159,9 +205,31 @@ const ar: HomeText = {
 
   aboutTitle: 'طريقتان للحساب في تطبيق واحد',
   about: 'يحسب هذا التطبيق متى يبدأ كل شهر هجري. يمكنك استعمال طريقتين والمقارنة بين نتائجهما.',
-  classical: 'حساب تقريبي بالجداول كما يُجرى باليد. النتيجة تقديرية، ويمكنك تتبع كل رقم فيها.',
-  ephemeris: 'تحسب مواضع الشمس والقمر لثماني عشرة مدينة إندونيسية. الحدود الابتدائية هي معيار MABIMS: ارتفاع الهلال 3° والاستطالة 6.4°.',
+  facts: { calc: 'طريقة الحساب', limit: 'الحد', why: 'سبب الحد' },
+  methods: {
+    classical: {
+      calc: 'تتبع كتاب «سلم النيرين» للشيخ محمد منصور من جمباتن ليما في جاكرتا (1344 هـ / 1925 م). تُجمع الأرقام من الجداول كما يُجرى الحساب باليد. وارتفاع الهلال نصف المدة بين الاقتران والمغرب: 12 ساعة تعطي 6°.',
+      limit: '7°، اتباعًا للحبيب عثمان بن يحيى مفتي بتاوي (1822–1913 م) في كتابيه «تمييز الحق» و«إيقاظ النيام».',
+      why: 'يرى أن الهلال دون 7° صغير جدًا وقريب جدًا من الشمس، فلا تُقبل الشهادة برؤيته. وفي بعض الأحوال لا يُرى إلا على 8° أو أكثر.',
+    },
+    ephemeris: {
+      calc: 'تحسب مواضع الشمس والقمر لثماني عشرة مدينة إندونيسية، وفق خطوات كتاب Ephemeris Hisab Rukyat الصادر عن Kemenag. البيانات محسوبة في التطبيق، وليست بيانات رسمية من Kemenag.',
+      limit: 'الارتفاع 3° والاستطالة 6.4°. هذا معيار MABIMS الذي اتفق عليه وزراء الشؤون الدينية في بروناي دار السلام وإندونيسيا وماليزيا وسنغافورة. وتعمل به Kemenag منذ عام 2022.',
+      why: 'كانت الحدود السابقة: ارتفاع 2° واستطالة 3° وعمر القمر 8 ساعات. وعند تلك الحدود يكون الهلال رقيقًا جدًا وتصعب رؤيته. أما 6.4° فمصدرها سجلات رصد طويلة درسها عودة (2006).',
+    },
+  },
   range: (a, b) => `من سنة ${a} إلى ${b} هـ`,
+
+  compareTitle: 'لماذا لا تصح المقارنة المباشرة بين 7° و3°',
+  compare: [
+    'كل حد منهما يخص حسابًا مختلفًا. وطريقة الجداول تعطي عادةً ارتفاعًا أكبر للهلال. فللسنوات من 1440 إلى 1460 هـ في جاكرتا يزيد ارتفاعها على الإفيميريس في هذا التطبيق 2.3° في المتوسط.',
+    'واختلف العلماء أيضًا في حد 7°. فالشيخ محمد منصور نفسه يرى أن الهلال يمكن أن يُرى دون 7°. لذلك نذكر هنا مصدر الحساب ومصدر الحد منفصلين، ويمكنك تغيير الحد.',
+  ],
+  compareExample: (month) => `ارتفاع هلال ${month} في جاكرتا، في الليلة نفسها`,
+  limitAt: (deg) => `الحد ${deg}`,
+  sourcesTitle: 'مصادر شرح الطريقتين',
+  sourcesNote: 'لم نطلع على الكتب الأصلية مباشرة. والشرح أعلاه مأخوذ من الدراسات الآتية وما نقلته من نصوص.',
+  sources: { sullam: 'سلم النيرين', seven: 'حد 7°', mabims: 'معيار MABIMS' },
 
   howTitle: 'طريقة الاستعمال',
   steps: [
@@ -197,7 +265,8 @@ const ar: HomeText = {
     ['هل النتائج رسمية؟', 'لا. كل النتائج محسوبة في هذا التطبيق، وليست بيانات رسمية من Kemenag. في الصيام وعيد الفطر وعيد الأضحى اتبع الإعلان الرسمي.'],
     ['لماذا قد يختلف التاريخ عن تقويم آخر؟', 'قد تختلف التقاويم في الطريقة والحدود والموقع. يحسب هذا التطبيق لمدينة واحدة، أما القرار الرسمي في إندونيسيا فيراعي البلاد كلها.'],
     ['أي طريقة أستعمل؟', 'استعمل الإفيميريس لمعرفة موضع الهلال بدقة أكبر. واستعمل الطريقة الكلاسيكية لدراسة الحساب بالجداول أو مراجعته.'],
-    ['ما معنى 3° و6.4°؟', 'هذا معيار MABIMS. عند المغرب يجب ألا يقل ارتفاع الهلال فوق الأفق عن 3°، وألا تقل الزاوية بين القمر والشمس (الاستطالة) عن 6.4°. في هذا التطبيق يقاس الارتفاع إلى مركز القمر دون انكسار.'],
+    ['لماذا حد الطريقة الكلاسيكية 7°؟', 'يتبع هذا الحد رأي الحبيب عثمان بن يحيى. وورقة العمل التي بُني عليها التطبيق تضرب ارتفاع الهلال في 1°05′ قبل مقارنته بالعدد 7، والتطبيق يفعل ذلك أيضًا. فيكون الحد على الارتفاع نفسه نحو 6°28′. ويمكنك تغيير الحد في الإعدادات.'],
+    ['ما معنى 3° و6.4°؟', 'هذا معيار MABIMS. عند المغرب يجب ألا يقل ارتفاع الهلال فوق الأفق عن 3°، وألا تقل الزاوية بين القمر والشمس (الاستطالة) عن 6.4°. في هذا التطبيق يقاس الارتفاع إلى مركز القمر دون انكسار، وتُحسب الاستطالة من مركز الأرض.'],
     ['ما مدى دقة النتائج؟', 'لسنة 1448 هـ لا يزيد فرق وقت الاقتران في الإفيميريس على 10 ثوانٍ مقارنة ببيانات NASA JPL، ولا يزيد فرق الارتفاع على 30 ثانية قوسية. أما الطريقة الكلاسيكية فتقديرية: يتقدم الاقتران فيها نحو ساعة في المتوسط، وقد يصل الخطأ إلى نحو ساعتين ونصف.'],
     ['لماذا يبدأ التاريخ الهجري عند المغرب؟', 'في التقويم الهجري يسبق الليل نهاره. لذلك يبدأ 1 رمضان عند مغرب اليوم السابق. والتاريخ في التقرير هو أول نهار.'],
     ['هل يمكنني تغيير المدينة أو الحدود؟', 'نعم. في طريقة الإفيميريس اختر واحدة من 18 مدينة، وغيّر أدنى ارتفاع أو استطالة. يتغير عنوان الصفحة أيضًا، فيمكنك حفظه أو مشاركته.'],

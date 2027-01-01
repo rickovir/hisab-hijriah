@@ -1,11 +1,13 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react'
 import { moonAt, today } from '../calendar.ts'
+import { DEFAULT_LIMIT } from '../classical/calc.ts'
 import { MABIMS } from '../ephemeris/calc.ts'
 import crescentSmall from '../home/photos/crescent-900.webp'
 import crescentLarge from '../home/photos/crescent-1920.webp'
 import mosqueSmall from '../home/photos/mosque-800.webp'
 import mosqueLarge from '../home/photos/mosque-1600.webp'
 import { CALCULATION, GENERAL, OCCASIONS, type Dalil } from '../home/dalil.ts'
+import { classicalHeightLimit, EXAMPLE, exampleHeights, SOURCES } from '../home/methods.ts'
 import { landingYear } from '../home/next.ts'
 import { HOME_TEXT } from '../home/text.ts'
 import { useT } from '../i18n.ts'
@@ -68,6 +70,8 @@ export function Home({ route }: { route: Route }) {
   const day = today()
   const { year, rows, next } = useMemo(() => landingYear(day), [day])
   const { place } = next
+  const share = (degrees: number) => `${(degrees / 12) * 100}%`
+  const heights = useMemo(() => exampleHeights(), [])
   const app: Route = { ...route, year, page: undefined }
   const nextMonth = `${t.monthName(next.month)} ${t.hijri(next.year)}`
   const deg = (n: number) => `\u2066${n < 0 ? '−' : ''}${t.number(Math.abs(n))}°\u2069`
@@ -183,10 +187,64 @@ export function Home({ route }: { route: Route }) {
             <div key={method}>
               <h3>{t.methods[method]}</h3>
               <p className="range">{h.range(...YEARS[method])}</p>
-              <p>{h[method]}</p>
+              <dl>
+                {(['calc', 'limit', 'why'] as const).map((fact) => (
+                  <div key={fact}>
+                    <dt>{h.facts[fact]}</dt>
+                    <dd>{h.methods[method][fact]}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           ))}
         </div>
+
+        <div className="compare">
+          <div>
+            <h3>{h.compareTitle}</h3>
+            {h.compare.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          <figure>
+            <figcaption>{h.compareExample(`${t.monthName(EXAMPLE.month)} ${t.hijri(EXAMPLE.year)}`)}</figcaption>
+            {(
+              [
+                ['classical', DEFAULT_LIMIT, classicalHeightLimit(DEFAULT_LIMIT)],
+                ['ephemeris', MABIMS.altitude, MABIMS.altitude],
+              ] as const
+            ).map(([method, limit, at]) => (
+              <div key={method}>
+                <b>{t.methods[method]}</b>
+                <b>{deg(heights[method])}</b>
+                <span className="bar" aria-hidden="true">
+                  <span style={{ width: share(heights[method]) }} />
+                  <i style={{ insetInlineStart: share(at) }} />
+                </span>
+                <small>{h.limitAt(`\u2066${limit}°\u2069`)}</small>
+              </div>
+            ))}
+          </figure>
+        </div>
+
+        <details className="sources">
+          <summary>{h.sourcesTitle}</summary>
+          <p>{h.sourcesNote}</p>
+          <dl>
+            {SOURCES.map(({ topic, links }) => (
+              <div key={topic}>
+                <dt>{h.sources[topic]}</dt>
+                {links.map(([name, link]) => (
+                  <dd key={link}>
+                    <a href={link} target="_blank" rel="noreferrer">
+                      {name}
+                    </a>
+                  </dd>
+                ))}
+              </div>
+            ))}
+          </dl>
+        </details>
       </section>
 
       <section className="wide" id="how" tabIndex={-1}>

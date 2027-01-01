@@ -386,6 +386,26 @@ main > .hilal + .sheet .sheet-head { display: none; }
 .home .methods-two > div:first-child { padding-inline-end: 40px; }
 .home .methods-two h3 { font-size: 1.45rem; color: var(--deep); }
 .home .range { margin: 2px 0 10px; color: var(--muted); font-weight: 600; }
+.home .methods-two dl > div { margin-top: 16px; }
+.home .methods-two dt { font-weight: 700; color: var(--deep); }
+.home .methods-two dd { max-width: 60ch; }
+.home .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; align-items: center; margin-top: 48px; padding: 32px; border-radius: 8px; background: var(--wash); }
+.home .compare h3 { font-size: 1.45rem; color: var(--deep); text-wrap: balance; }
+.home .compare p { margin-top: 12px; }
+.home .compare figure { margin: 0; }
+.home .compare figcaption { color: var(--muted); font-weight: 600; }
+.home .compare figure > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-top: 18px; }
+.home .compare figure b { color: var(--deep); }
+.home .compare .bar { grid-column: 1 / -1; position: relative; height: 14px; margin: 6px 0; border-radius: 3px; background: #cbd5d8; }
+.home .compare .bar span { display: block; height: 100%; border-radius: 3px; background: var(--deep); }
+.home .compare .bar i { position: absolute; inset-block: -6px; width: 3px; background: #a5281f; }
+.home .compare small { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
+.home .sources { margin-top: 24px; }
+.home .sources summary { width: fit-content; padding: 10px 0; font-weight: 650; cursor: pointer; }
+.home .sources summary:hover { color: var(--link); }
+.home .sources dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 28px; margin-top: 14px; }
+.home .sources dt { font-weight: 700; color: var(--deep); }
+.home .sources dd { padding: 3px 0; }
 
 .home #how { padding-top: 0; }
 .home .steps-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; margin: 28px 0 0; padding: 0; list-style: none; }
@@ -444,7 +464,8 @@ main > .hilal + .sheet .sheet-head { display: none; }
 @media (max-width: 760px) {
   .home .wide { padding-inline: 16px; }
   .home > section.wide, .home .texts { padding-block: 48px; }
-  .home .next-in, .home .occasion, .home .faq, .home .views, .home .methods-two { grid-template-columns: 1fr; }
+  .home .next-in, .home .occasion, .home .faq, .home .views, .home .methods-two, .home .compare, .home .sources dl { grid-template-columns: 1fr; }
+  .home .compare { padding: 24px 20px; }
   .home .next-in { padding-block: 32px; }
   .home .hero { min-height: 640px; }
   .home .hero p { font-size: 1.15rem; }
