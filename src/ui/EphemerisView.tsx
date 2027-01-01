@@ -2,7 +2,7 @@ import { calculateYear } from '../ephemeris/calc.ts'
 import { placeOf } from '../calendar.ts'
 import { ZONES } from '../ephemeris/places.ts'
 import { useT } from '../i18n.ts'
-import type { Route } from '../route.ts'
+import { toHash, type Route } from '../route.ts'
 import { Fragment } from 'react'
 import { AllMonths } from './AllMonths.tsx'
 import { dms } from './format.ts'
@@ -36,6 +36,7 @@ export function EphemerisView({ route, title }: { route: Route; title: string })
       route={route}
       index={index}
       title={title}
+      actions={<a href={toHash({ ...route, cities: true })}>{t.cities.see}</a>}
       facts={[
         [`${t.conjunction} (${ZONES[place.zone]})`, `${t.fullDate(Math.floor(local / 24))}${t.comma}${t.clock(local)}`],
         [t.altitude, dms(row.altitude)],

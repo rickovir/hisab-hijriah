@@ -12,3 +12,14 @@ export function dms(value: number) {
   const sign = value < 0 && s > 0 ? '−' : ''
   return ltr(`${sign}${Math.floor(s / 3600)}°${pad(Math.floor(s / 60) % 60)}′${pad(s % 60)}″`)
 }
+
+/**
+ * Degrees with one decimal, or more when rounding would move the value across the limit:
+ * 2.97 beside a limit of 3 stays 2.97, not 3.0.
+ */
+export function roundedBeside(value: number, limit: number, number: (n: number, digits: number) => string) {
+  let digits = 1
+  while (digits < 4 && Number(value.toFixed(digits)) >= limit !== value >= limit) digits++
+  const size = Math.abs(Number(value.toFixed(digits)))
+  return ltr(`${value < 0 && size > 0 ? '−' : ''}${number(size, digits)}°`)
+}

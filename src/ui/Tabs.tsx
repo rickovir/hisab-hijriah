@@ -5,24 +5,29 @@ import { toHash, type Route } from '../route.ts'
 
 export function Tabs({ route }: { route: Route }) {
   const t = useT()
-  const { page } = route
+  const { page, cities } = route
   const now = hijriDate(route, today())
   const month = now?.year === route.year ? now.month : 1
-  const current = !page ? 'report' : page === 'calendar' || page === 'wall' ? 'calendar' : 'working'
+  const open = typeof page === 'number' ? page : month
+  const current = !page ? 'report' : page === 'calendar' || page === 'wall' ? 'calendar' : cities ? 'cities' : 'working'
   const tabs = [
-    ['report', undefined],
-    ['calendar', 'calendar'],
-    ['working', month],
+    { name: 'report', label: t.report, page: undefined },
+    { name: 'calendar', label: t.calendar, page: 'calendar' },
+    { name: 'working', label: t.working, page: cities ? open : month },
+    // The classical tables give no positions per city.
+    ...(route.method === 'ephemeris'
+      ? [{ name: 'cities', label: t.cities.tab, page: open, cities: true } as const]
+      : []),
   ] as const
   return (
     <nav className="tabs no-print" aria-label={t.pages}>
-      {tabs.map(([name, target]) => (
+      {tabs.map(({ name, label, ...target }) => (
         <a
           key={name}
-          href={toHash({ ...route, page: target })}
+          href={toHash({ ...route, cities: false, ...target })}
           aria-current={name === current ? 'page' : undefined}
         >
-          {t[name]}
+          {label}
         </a>
       ))}
     </nav>
@@ -55,7 +60,7 @@ export function MonthNav({ route }: { route: Route }) {
     <nav ref={nav} className="months no-print" aria-label={t.month}>
       {Array.from({ length: 12 }, (_, i) => item(i + 1, t.monthName(i + 1)))}
       {item(13, `${t.monthName(1)} ${route.year + 1}`)}
-      {item('all', t.allMonths)}
+      {!route.cities && item('all', t.allMonths)}
     </nav>
   )
 }

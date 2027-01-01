@@ -41,6 +41,9 @@ Ephemeris pages start with `#/ephemeris/`, for example `#/ephemeris/1448/9`. The
 `place` (default `jakarta`), `alt` (minimum height, default 3) and `elong` (minimum elongation,
 default 6.4). The defaults are the MABIMS criteria.
 
+`#/ephemeris/1448/9/cities` shows that month in all 18 cities, on a map and in a table. Only
+Ephemeris has this page, because the classical tables give no positions per city.
+
 ## Where things are
 
 - `src/classical/calc.ts`: the calculation
@@ -50,6 +53,9 @@ default 6.4). The defaults are the MABIMS criteria.
 - `src/ephemeris/positions.ts`: hourly sun and moon data, from the `astronomy-engine` package
 - `src/ephemeris/calc.ts`: the Ephemeris steps
 - `src/ephemeris/places.ts`: the cities. Add a line to add a city
+- `src/ephemeris/cities.ts`, `src/ui/CitiesPage.tsx` and `src/ui/CitiesMap.tsx`: one month in every
+  city. A new city gets its map label below its mark; set another position in `CitiesMap.tsx`
+- `src/map/indonesia.svg`: the map outline, made by `scripts/make-map.mjs`
 - `src/ephemeris/hilal.ts` and `src/ui/Hilal.tsx`: direction, position and shape of the crescent
 - `src/ui/Home.tsx` and `src/ui/HomeSky.tsx`: the landing page and its sky drawings
 - `src/ui/MovingSky.tsx` and `src/ui/useSeen.ts`: the crescent's movement to moonset, and starting motion when a part is in view
@@ -91,6 +97,14 @@ earth's rotation is less certain, so times can be off by more than a minute. The
 with the limit is to the moon's centre, seen from the place, without refraction. The horizon is at
 sea level. Official decisions consider all of Indonesia, not one city.
 
+**All cities.** When the conjunction falls between two cities' sunsets, their month pages look on
+different evenings. The all-cities page shows every city on the earliest of those evenings, and marks
+the cities where the conjunction comes after sunset. Each start date is still the city's own result.
+The page also gives one date for all of Indonesia *if one city is enough*. A Kemenag expert
+[explained it that way in 2022](https://www.merdeka.com/peristiwa/read/7753858/secara-hisab-hilal-awal-syawal-1443-h-dimungkinkan-berhasil-dirukyat),
+but no written regulation was found, and official decisions can also use sighting reports. The app's
+date is not an official decision.
+
 The hilal drawings use Ephemeris positions for both methods, because the classical tables give no
 direction. Classical pages say so and always use Jakarta. The best time to look is sunset plus 4/9
 of the time the moon stays up.
@@ -105,3 +119,7 @@ under the [Unsplash License](https://unsplash.com/license):
 
 - `crescent-*.webp`: [Moonset](https://unsplash.com/photos/photo-of-crescent-moon-over-trees-at-night-a7fr9EcQRw0) by Terry Richmond
 - `mosque-*.webp`: [Mosque with green domes at dusk](https://unsplash.com/photos/brown-concrete-mosque-surrounded-by-trees-during-sunset-8tzj2c0MPNk) by Giovanni Alfarizi
+
+The map outline in `src/map/` is made from [Natural Earth](https://www.naturalearthdata.com), which is
+in the public domain, through the `countries-10m.json` file of
+[world-atlas](https://github.com/topojson/world-atlas) 2.0.2.

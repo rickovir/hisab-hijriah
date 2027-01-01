@@ -20,6 +20,7 @@ export type LimitName = keyof typeof LIMITS
 /**
  * The page is kept in the address, so any result can be bookmarked:
  * #/1448/9?limit=6 or #/1448/calendar for Classical, #/ephemeris/1448/9?place=medan for Ephemeris.
+ * #/ephemeris/1448/9/cities shows that month in every city.
  * An empty address is the landing page.
  */
 export interface Route extends Record<LimitName, number> {
@@ -31,6 +32,8 @@ export interface Route extends Record<LimitName, number> {
    * page, 'wall' for the wall calendar, 'home' for the landing page, or nothing for the year report.
    */
   page?: number | 'all' | 'calendar' | 'wall' | 'home'
+  /** The month in every city, not one. Only Ephemeris months have this. */
+  cities?: boolean
 }
 
 export const validYear = (method: Method, y: number) =>
@@ -54,7 +57,8 @@ export function parseRoute(hash: string): Route {
   }
   const year = Number(parts[0])
   const month = Number(parts[1])
-  const page = home ? 'home' : (['all', 'calendar', 'wall'] as const).find((p) => p === parts[1])
+  const named = home ? 'home' : (['all', 'calendar', 'wall'] as const).find((p) => p === parts[1])
+  const page = named ?? (Number.isInteger(month) && month >= 1 && month <= 13 ? month : undefined)
   return {
     method,
     year: validYear(method, year) ? year : 1448,
@@ -62,7 +66,8 @@ export function parseRoute(hash: string): Route {
     limit: read('limit'),
     altitude: read('altitude'),
     elongation: read('elongation'),
-    page: page ?? (Number.isInteger(month) && month >= 1 && month <= 13 ? month : undefined),
+    page,
+    cities: method === 'ephemeris' && typeof page === 'number' && parts[2] === 'cities',
   }
 }
 
@@ -74,7 +79,8 @@ export function toHash(route: Route) {
     if (route[name] !== LIMITS[name].initial) params.set(LIMITS[name].param, String(route[name]))
   const query = params.size ? `?${params}` : ''
   const prefix = route.method === 'ephemeris' ? 'ephemeris/' : ''
-  return `#/${prefix}${route.year}${route.page ? `/${route.page}` : ''}${query}`
+  const cities = route.cities && route.method === 'ephemeris' && typeof route.page === 'number'
+  return `#/${prefix}${route.year}${route.page ? `/${route.page}` : ''}${cities ? '/cities' : ''}${query}`
 }
 
 /** The same page in the other method, moved to the nearest year that method covers. */

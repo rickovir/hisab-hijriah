@@ -127,6 +127,33 @@ const id = {
   calculated: 'Data matahari dan bulan dihitung oleh aplikasi ini, bukan data resmi Kemenag. Langkahnya mengikuti cara Ephemeris Hisab Rukyat.',
   onePlace: (p: string) => `Hasil ini berlaku untuk ${p} dengan ufuk setinggi permukaan laut. Tinggi hilal diukur dari pusat bulan tanpa refraksi. Penetapan resmi melihat seluruh Indonesia, jadi tanggalnya bisa berbeda. Untuk ibadah, ikuti pengumuman resmi.`,
   farYears: 'Untuk tahun yang jauh dari sekarang, waktu bisa meleset lebih dari satu menit karena perubahan rotasi bumi.',
+  cities: {
+    tab: 'Semua kota',
+    see: 'Lihat semua kota',
+    title: (month: string) => `Semua kota, ${month}`,
+    city: 'Kota',
+    moonset: 'Bulan terbenam',
+    count: (evening: string, n: number, total: number) =>
+      n === 0
+        ? `Pada malam ${evening}, tidak ada kota yang memenuhi kedua batas.`
+        : n === total
+          ? `Pada malam ${evening}, semua ${total} kota memenuhi kedua batas.`
+          : `Pada malam ${evening}, ${n} dari ${total} kota memenuhi kedua batas.`,
+    heights: (high: string, highDeg: string, low: string, lowDeg: string) =>
+      `Hilal tertinggi di ${high} (${highDeg}) dan terendah di ${low} (${lowDeg}).`,
+    allSet: 'Di semua kota, pusat bulan sudah di bawah ufuk saat magrib.',
+    allStart: (date: string) => `Awal bulan di semua kota: ${date}.`,
+    splitStart: (dates: string) => `Awal bulan berbeda: ${dates}.`,
+    startGroup: (date: string, n: number) => `${date} (${n} kota)`,
+    ifOne: 'Jika satu kota saja sudah cukup untuk seluruh Indonesia',
+    notOfficial: 'Ini hitungan aplikasi, bukan keputusan resmi. Penetapan resmi juga bisa memakai laporan rukyat dan sidang isbat. Untuk ibadah, ikuti pengumuman resmi.',
+    map: 'Peta tinggi hilal di 18 kota. Angkanya ada di tabel di bawah.',
+    west: 'Bagian barat',
+    east: 'Bagian timur',
+    states: { met: 'Memenuhi kedua batas', notMet: 'Belum memenuhi', early: 'Ijtimak setelah magrib' },
+    earlyNote: (names: string) => `Di ${names}, ijtimak terjadi setelah magrib malam itu. Halaman kota tersebut memakai malam berikutnya, jadi angkanya berbeda dari tabel ini.`,
+    note: 'Hasil ini hanya untuk 18 kota di tabel, dengan ufuk setinggi permukaan laut. Tinggi hilal diukur dari pusat bulan tanpa refraksi. Tempat lain di Indonesia bisa berbeda.',
+  },
   hilal: {
     horizon: 'Letak hilal di ufuk barat saat magrib',
     compass: 'Arah melihat',
@@ -303,6 +330,33 @@ const en: typeof id = {
   calculated: 'The sun and moon data are calculated by this app. They are not official Kemenag data. The steps follow the Ephemeris Hisab Rukyat method.',
   onePlace: (p) => `This result is for ${p}, with a sea-level horizon. The height is measured to the centre of the moon, without refraction. Official decisions consider all of Indonesia, so the date can differ. For worship dates, follow the official announcement.`,
   farYears: 'For years far from today, times can be off by more than a minute because the earth’s rotation changes.',
+  cities: {
+    tab: 'All cities',
+    see: 'See all cities',
+    title: (month) => `All cities, ${month}`,
+    city: 'City',
+    moonset: 'Moonset',
+    count: (evening, n, total) =>
+      n === 0
+        ? `On the evening of ${evening}, no city meets both limits.`
+        : n === total
+          ? `On the evening of ${evening}, all ${total} cities meet both limits.`
+          : `On the evening of ${evening}, both limits are met in ${n} of ${total} cities.`,
+    heights: (high, highDeg, low, lowDeg) =>
+      `The crescent is highest in ${high} (${highDeg}) and lowest in ${low} (${lowDeg}).`,
+    allSet: 'In every city, the centre of the moon is already below the horizon at sunset.',
+    allStart: (date) => `The month starts in all cities on ${date}.`,
+    splitStart: (dates) => `The month starts on different dates: ${dates}.`,
+    startGroup: (date, n) => `${date} (${n} ${n === 1 ? 'city' : 'cities'})`,
+    ifOne: 'If one city is enough for all of Indonesia',
+    notOfficial: 'This is calculated by the app. It is not an official decision. Official decisions can also use sighting reports and a government meeting (sidang isbat). For worship dates, follow the official announcement.',
+    map: 'Map of the crescent height in 18 cities. The figures are in the table below.',
+    west: 'Western part',
+    east: 'Eastern part',
+    states: { met: 'Both limits met', notMet: 'Not met', early: 'Conjunction after sunset' },
+    earlyNote: (names) => `In ${names}, the conjunction comes after sunset that evening. The page of each of these cities uses the next evening, so its figures differ from this table.`,
+    note: 'These results are only for the 18 cities in the table, with a sea-level horizon. The height is measured to the centre of the moon, without refraction. Other places in Indonesia can differ.',
+  },
   hilal: {
     horizon: 'The hilal over the western horizon at sunset',
     compass: 'Direction to look',
