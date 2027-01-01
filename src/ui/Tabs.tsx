@@ -3,6 +3,24 @@ import { hijriDate, today } from '../calendar.ts'
 import { useT } from '../i18n.ts'
 import { toHash, type Route } from '../route.ts'
 
+/** Chooses between the two maps of the page with every city. */
+export function AreaSwitch({ route }: { route: Route }) {
+  const t = useT()
+  return (
+    <nav className="segmented" aria-label={t.world.area}>
+      {[false, true].map((world) => (
+        <a
+          key={String(world)}
+          href={toHash({ ...route, world, evening: undefined })}
+          aria-current={world === Boolean(route.world) ? 'page' : undefined}
+        >
+          {world ? t.world.world : t.world.indonesia}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
 export function Tabs({ route }: { route: Route }) {
   const t = useT()
   const { page, cities } = route
@@ -16,7 +34,7 @@ export function Tabs({ route }: { route: Route }) {
     { name: 'working', label: t.working, page: cities ? open : month },
     // The classical tables give no positions per city.
     ...(route.method === 'ephemeris'
-      ? [{ name: 'cities', label: t.cities.tab, page: open, cities: true } as const]
+      ? [{ name: 'cities', label: t.cities.tab, page: open, cities: true, world: false } as const]
       : []),
   ] as const
   return (
@@ -50,7 +68,7 @@ export function MonthNav({ route }: { route: Route }) {
   const item = (page: number | 'all', label: string) => (
     <a
       key={page}
-      href={toHash({ ...route, page })}
+      href={toHash({ ...route, page, evening: undefined })}
       aria-current={page === route.page ? 'page' : undefined}
     >
       {label}

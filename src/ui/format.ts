@@ -13,6 +13,12 @@ export function dms(value: number) {
   return ltr(`${sign}${Math.floor(s / 3600)}°${pad(Math.floor(s / 60) % 60)}′${pad(s % 60)}″`)
 }
 
+/** A signed value with a fixed number of decimals, for example −0.284. */
+export function signedNumber(value: number, digits: number, number: (n: number, digits: number) => string) {
+  const size = Math.abs(Number(value.toFixed(digits)))
+  return ltr(`${value < 0 && size > 0 ? '−' : ''}${number(size, digits)}`)
+}
+
 /**
  * Degrees with one decimal, or more when rounding would move the value across the limit:
  * 2.97 beside a limit of 3 stays 2.97, not 3.0.

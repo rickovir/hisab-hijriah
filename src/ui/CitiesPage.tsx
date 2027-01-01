@@ -5,6 +5,7 @@ import { toHash, type Route } from '../route.ts'
 import { CitiesMap, CityMark } from './CitiesMap.tsx'
 import { dms } from './format.ts'
 import { PrintButton } from './PrintButton.tsx'
+import { AreaSwitch } from './Tabs.tsx'
 
 const STATES: CityState[] = ['met', 'notMet', 'early']
 
@@ -43,6 +44,7 @@ export function CitiesPage({ route, title }: { route: Route; title: string }) {
           {t.number(route.elongation)}
         </p>
         <div className="actions no-print">
+          <AreaSwitch route={route} />
           <PrintButton />
         </div>
       </div>

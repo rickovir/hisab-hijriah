@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import * as classical from './classical/calc.ts'
 import * as ephemeris from './ephemeris/calc.ts'
+import { RULES, type Rule } from './ephemeris/visibility.ts'
 import { DEFAULT_PLACE, PLACES } from './ephemeris/places.ts'
 
 export type Method = 'classical' | 'ephemeris'
@@ -21,6 +22,7 @@ export type LimitName = keyof typeof LIMITS
  * The page is kept in the address, so any result can be bookmarked:
  * #/1448/9?limit=6 or #/1448/calendar for Classical, #/ephemeris/1448/9?place=medan for Ephemeris.
  * #/ephemeris/1448/9/cities shows that month in every city.
+ * #/ephemeris/1448/9/world?rule=yallop&evening=1 shows it on a world map.
  * An empty address is the landing page.
  */
 export interface Route extends Record<LimitName, number> {
@@ -34,7 +36,14 @@ export interface Route extends Record<LimitName, number> {
   page?: number | 'all' | 'calendar' | 'wall' | 'home'
   /** The month in every city, not one. Only Ephemeris months have this. */
   cities?: boolean
+  /** The world map, a part of the page with every city, so `cities` is then true as well. */
+  world?: boolean
+  /** World map only: the rule for judging visibility. */
+  rule: Rule
+  /** World map only: 1 for the day of the conjunction, 2 for the next. Empty for Indonesia's own. */
+  evening?: 1 | 2
 }
+const DEFAULT_RULE: Rule = 'odeh'
 
 export const validYear = (method: Method, y: number) =>
   Number.isInteger(y) && y >= YEARS[method][0] && y <= YEARS[method][1]
@@ -59,6 +68,8 @@ export function parseRoute(hash: string): Route {
   const month = Number(parts[1])
   const named = home ? 'home' : (['all', 'calendar', 'wall'] as const).find((p) => p === parts[1])
   const page = named ?? (Number.isInteger(month) && month >= 1 && month <= 13 ? month : undefined)
+  const perMonth = method === 'ephemeris' && typeof page === 'number'
+  const world = perMonth && parts[2] === 'world'
   return {
     method,
     year: validYear(method, year) ? year : 1448,
@@ -67,7 +78,10 @@ export function parseRoute(hash: string): Route {
     altitude: read('altitude'),
     elongation: read('elongation'),
     page,
-    cities: method === 'ephemeris' && typeof page === 'number' && parts[2] === 'cities',
+    cities: world || (perMonth && parts[2] === 'cities'),
+    world,
+    rule: (Object.keys(RULES) as Rule[]).find((r) => world && r === params.get('rule')) ?? DEFAULT_RULE,
+    evening: ([1, 2] as const).find((n) => world && String(n) === params.get('evening')),
   }
 }
 
@@ -77,10 +91,14 @@ export function toHash(route: Route) {
   if (route.place !== DEFAULT_PLACE.id) params.set('place', route.place)
   for (const name of Object.keys(LIMITS) as LimitName[])
     if (route[name] !== LIMITS[name].initial) params.set(LIMITS[name].param, String(route[name]))
+  const cities = route.cities && route.method === 'ephemeris' && typeof route.page === 'number'
+  const world = cities && route.world
+  if (world && route.rule !== DEFAULT_RULE) params.set('rule', route.rule)
+  if (world && route.evening) params.set('evening', String(route.evening))
   const query = params.size ? `?${params}` : ''
   const prefix = route.method === 'ephemeris' ? 'ephemeris/' : ''
-  const cities = route.cities && route.method === 'ephemeris' && typeof route.page === 'number'
-  return `#/${prefix}${route.year}${route.page ? `/${route.page}` : ''}${cities ? '/cities' : ''}${query}`
+  const part = world ? '/world' : cities ? '/cities' : ''
+  return `#/${prefix}${route.year}${route.page ? `/${route.page}` : ''}${part}${query}`
 }
 
 /** The same page in the other method, moved to the nearest year that method covers. */

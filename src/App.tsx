@@ -7,6 +7,7 @@ import { CitiesPage } from './ui/CitiesPage.tsx'
 import { ClassicalView } from './ui/ClassicalView.tsx'
 import { Controls } from './ui/Controls.tsx'
 import { EphemerisView } from './ui/EphemerisView.tsx'
+import { WorldPage } from './ui/WorldPage.tsx'
 import { Home } from './ui/Home.tsx'
 import { MonthNav, Tabs } from './ui/Tabs.tsx'
 import { Today } from './ui/Today.tsx'
@@ -25,7 +26,7 @@ export default function App() {
   const route = useRoute()
   const [lang, setLang] = useState(storedLang)
   const t = translator(lang)
-  const { page, method, year, cities } = route
+  const { page, method, year, cities, world } = route
   const isCalendar = page === 'calendar' || page === 'wall'
 
   const pageTitle =
@@ -39,7 +40,7 @@ export default function App() {
             ? t.allTitle(year)
             : `${t.monthName(page === 13 ? 1 : page)} ${t.hijri(page === 13 ? year + 1 : year)}`
 
-  const title = cities ? t.cities.title(pageTitle) : pageTitle
+  const title = world ? t.world.title(pageTitle) : cities ? t.cities.title(pageTitle) : pageTitle
 
   // The page title is also the suggested file name when saving a PDF.
   const fileTitle = `${title} - ${page === 'home' ? t.app : t.methods[method]}`
@@ -50,7 +51,7 @@ export default function App() {
   }, [fileTitle, lang, t.dir])
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [page, cities])
+  }, [page, cities, world])
 
   const chooseLang = (next: Lang) => {
     setLang(next)
@@ -60,7 +61,7 @@ export default function App() {
       // The choice still applies until the page is closed.
     }
   }
-  const View = isCalendar ? CalendarPage : cities ? CitiesPage : method === 'ephemeris' ? EphemerisView : ClassicalView
+  const View = isCalendar ? CalendarPage : world ? WorldPage : cities ? CitiesPage : method === 'ephemeris' ? EphemerisView : ClassicalView
   const landscape = !page || page === 'wall'
 
   return (

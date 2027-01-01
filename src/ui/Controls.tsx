@@ -39,7 +39,9 @@ export function Controls({ route }: { route: Route }) {
   const badLimit = names.find((n, i) => !validLimit(n, values[i]))
 
   const go = (change: Partial<Route>) => {
-    window.location.hash = toHash({ ...route, ...change })
+    // Another year's world map opens on its own evening.
+    const evening = (change.year ?? route.year) === route.year ? route.evening : undefined
+    window.location.hash = toHash({ ...route, evening, ...change })
   }
   const commit = () => {
     if (yearOk && !badLimit)

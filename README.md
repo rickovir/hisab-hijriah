@@ -46,6 +46,10 @@ default 6.4). The defaults are the MABIMS criteria.
 `#/ephemeris/1448/9/cities` shows that month in all 18 cities, on a map and in a table. Only
 Ephemeris has this page, because the classical tables give no positions per city.
 
+`#/ephemeris/1448/9/world` shows on a world map where the hilal can be seen. It opens on the evening
+Indonesia looks. `evening=1` is the day of the conjunction (its date in UT) and `evening=2` the next
+day. `rule=yallop` uses Yallop's rule in place of Odeh's.
+
 ## Where things are
 
 - `src/classical/calc.ts`: the calculation
@@ -58,6 +62,13 @@ Ephemeris has this page, because the classical tables give no positions per city
 - `src/ephemeris/cities.ts`, `src/ui/CitiesPage.tsx` and `src/ui/CitiesMap.tsx`: one month in every
   city. A new city gets its map label below its mark; set another position in `CitiesMap.tsx`
 - `src/map/indonesia.svg`: the map outline, made by `scripts/make-map.mjs`
+- `src/ephemeris/visibility.ts`: the Odeh and Yallop rules, with their sources and zone limits
+- `src/ephemeris/world.ts`: the world map's evenings, places and grid of points
+- `src/ui/WorldPage.tsx`, `src/ui/WorldMap.tsx`, `src/ui/useShapes.ts` and `src/ui/useWorldGrid.ts`:
+  the world map. The grid is calculated in short pieces, so the page stays responsive
+- `src/map/contour.ts` and `src/map/letters.ts`: turn the grid into smooth zone edges, and find room
+  for each zone's letter
+- `src/map/world.svg`: the coastline, also made by `scripts/make-map.mjs`
 - `src/ephemeris/hilal.ts` and `src/ui/Hilal.tsx`: direction, position and shape of the crescent
 - `src/ui/Home.tsx` and `src/ui/HomeSky.tsx`: the landing page and its sky drawings
 - `src/ui/MovingSky.tsx` and `src/ui/useSeen.ts`: the crescent's movement to moonset, and starting motion when a part is in view
@@ -108,6 +119,32 @@ The page also gives one date for all of Indonesia *if one city is enough*. A Kem
 but no written regulation was found, and official decisions can also use sighting reports. The app's
 date is not an official decision.
 
+**World map.** Odeh and Yallop are rules for judging whether the hilal can be seen, not calculation
+methods. Both use the app's Ephemeris positions at the best time, and neither changes when a month
+starts. The map assumes clear skies. The same letter means different things in the two rules.
+
+- Odeh: M. Sh. Odeh, [New Criterion for Lunar Crescent Visibility](https://astronomycenter.net/pdf/2006_cri.pdf),
+  *Experimental Astronomy* 18 (2004)
+- Yallop: B. D. Yallop, *A Method for Predicting the First Sighting of the New Crescent Moon*, NAO
+  Technical Note 69 (1997)
+
+What the tests measure:
+
+- Yallop: at the 14 points printed on
+  [Utrecht University's maps](https://webspace.science.uu.nl/~gent0113/islam/islam_lunvis_next_year.htm)
+  for three evenings of 1448 H, q is within 0.0007 of the zone limit
+- Odeh: for 34 evening records from Table VI of the paper, V is within 0.06 at the time the paper
+  prints. At the app's own best time it is within 0.07 for places up to 335 m high
+- For higher places the app's V can differ more, by up to 0.31 in these records (1500 m). The paper
+  counts the observer's elevation: from a mountain the sun sets later, so the best time was up to
+  12 minutes later. Allowing for elevation, and for moonset of the moon's upper edge, brings every
+  record within 0.08. The app keeps a sea-level horizon everywhere, so mountain places can differ
+- The map is drawn from points 2° apart. Up to 50° latitude the drawn V is within 0.01 of the exact
+  one, and beyond that within 0.03. Tapping a place always calculates it exactly
+
+The dashed line shows where the height and elongation limits are met at sunset, as on the other pages.
+Times are in UT, because places abroad have no time zone in the app.
+
 The hilal drawings use Ephemeris positions for both methods, because the classical tables give no
 direction. Classical pages say so and always use Jakarta. The best time to look is sunset plus 4/9
 of the time the moon stays up.
@@ -123,6 +160,6 @@ under the [Unsplash License](https://unsplash.com/license):
 - `crescent-*.webp`: [Moonset](https://unsplash.com/photos/photo-of-crescent-moon-over-trees-at-night-a7fr9EcQRw0) by Terry Richmond
 - `mosque-*.webp`: [Mosque with green domes at dusk](https://unsplash.com/photos/brown-concrete-mosque-surrounded-by-trees-during-sunset-8tzj2c0MPNk) by Giovanni Alfarizi
 
-The map outline in `src/map/` is made from [Natural Earth](https://www.naturalearthdata.com), which is
+The map outlines in `src/map/` are made from [Natural Earth](https://www.naturalearthdata.com), which is
 in the public domain, through the `countries-10m.json` file of
 [world-atlas](https://github.com/topojson/world-atlas) 2.0.2.

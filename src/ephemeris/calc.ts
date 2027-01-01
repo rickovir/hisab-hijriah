@@ -4,11 +4,14 @@ import { hourData, interpolate, signed, type HourData } from './positions.ts'
  * Month starts by the steps of Kemenag's Ephemeris Hisab Rukyat, using calculated
  * positions. Times are hours after 2000-01-01 00:00 UT, and angles are degrees.
  */
-export interface Place {
-  id: string
-  name: string
+export interface Spot {
   latitude: number
   longitude: number
+}
+
+export interface Place extends Spot {
+  id: string
+  name: string
   /** Hours ahead of UT: 7 WIB, 8 WITA, 9 WIT. */
   zone: 7 | 8 | 9
 }
@@ -25,10 +28,10 @@ export const MIN_YEAR = 1000
 export const MAX_YEAR = 1600
 
 const RAD = Math.PI / 180
-const sin = (a: number) => Math.sin(a * RAD)
-const cos = (a: number) => Math.cos(a * RAD)
+export const sin = (a: number) => Math.sin(a * RAD)
+export const cos = (a: number) => Math.cos(a * RAD)
 const asin = (x: number) => Math.asin(x) / RAD
-const acos = (x: number) => Math.acos(Math.min(1, Math.max(-1, x))) / RAD
+export const acos = (x: number) => Math.acos(Math.min(1, Math.max(-1, x))) / RAD
 const atan2 = (y: number, x: number) => Math.atan2(y, x) / RAD
 
 /** Refraction at the horizon, 34'30". The horizon is taken at sea level, so no dip. */
@@ -39,8 +42,8 @@ const MEAN_MONTH = 29.530588861 * 24
 const MEAN_MUHARRAM_1448 = (5.59766 + 29.530588861 * 327) * 24
 
 /** The sun and the crescent at sunset on one evening. */
-export interface Sky {
-  place: Place
+export interface Sky<S extends Spot = Place> {
+  place: S
   /** Sunset on the evening to look. */
   evening: number
   sunset: number
@@ -77,11 +80,11 @@ export interface EphemerisMonth extends Sky {
   age: number
 }
 
-const altitudeOf = (lat: number, dec: number, hourAngle: number) =>
+export const altitudeOf = (lat: number, dec: number, hourAngle: number) =>
   asin(sin(lat) * sin(dec) + cos(lat) * cos(dec) * cos(hourAngle))
 
 /** Azimuth from north through east. */
-const azimuthOf = (lat: number, dec: number, hourAngle: number) =>
+export const azimuthOf = (lat: number, dec: number, hourAngle: number) =>
   (atan2(-sin(hourAngle), Math.tan(dec * RAD) * cos(lat) - sin(lat) * cos(hourAngle)) + 360) % 360
 
 /** Hour angle at which a body with this declination reaches this altitude. */
@@ -93,7 +96,7 @@ const refractionAt = (h: number) => (h < -1 ? 0 : 1.02 / Math.tan((h + 10.3 / (h
 
 const solarAltitudeAtSunset = (d: HourData) => -(d.sunRadius + HORIZON_REFRACTION)
 
-function sunsetOn(day: number, place: Place) {
+function sunsetOn(day: number, place: Spot) {
   let time = day * 24 + 18 - place.longitude / 15
   for (let i = 0; i < 4; i++) {
     const d = interpolate(time)
@@ -127,7 +130,7 @@ export function calculateConjunction(year: number, month: number) {
 }
 
 /** The sky at sunset on an evening, given as a day number. */
-export function skyOn(evening: number, place: Place): Sky {
+export function skyOn<S extends Spot>(evening: number, place: S): Sky<S> {
   const sunset = sunsetOn(evening, place)
   const lat = place.latitude
   const atSunset = interpolate(sunset)
@@ -197,7 +200,7 @@ export function calculateMonth(year: number, month: number, place: Place): Ephem
   return { ...found, year, month, ...skyOn(evening, place), age: sunset - conjunction }
 }
 
-export const meets = (r: EphemerisMonth, c: Criteria) =>
+export const meets = (r: Pick<Sky, 'altitude' | 'elongation'>, c: Criteria) =>
   r.altitude >= c.altitude && r.elongation >= c.elongation
 
 export interface EphemerisRow extends EphemerisMonth {

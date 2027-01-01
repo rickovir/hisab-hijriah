@@ -79,17 +79,20 @@ export function hourData(hour: number): HourData {
   return data
 }
 
+/** These go round from 360 to 0. The others are interpolated as plain numbers. */
+const ANGLES = ['sunLongitude', 'moonLongitude', 'sunRa', 'moonRa'] as const
+const NUMBERS = [
+  'hour', 'sunDec', 'sunRadius', 'equationOfTime', 'moonDec', 'moonParallax', 'moonRadius', 'illumination',
+] as const
+
 /** Straight-line interpolation between two whole hours, as with the printed tables. */
 export function interpolate(at: number): HourData {
   const hour = Math.floor(at)
   const part = at - hour
   const a = hourData(hour)
   const b = hourData(hour + 1)
-  const angles: (keyof HourData)[] = ['sunLongitude', 'moonLongitude', 'sunRa', 'moonRa']
-  const out = {} as HourData
-  for (const key of Object.keys(a) as (keyof HourData)[]) {
-    if (angles.includes(key)) out[key] = (a[key] + signed(b[key] - a[key]) * part + 360) % 360
-    else out[key] = a[key] + (b[key] - a[key]) * part
-  }
+  const out = { ...a }
+  for (const key of ANGLES) out[key] = (a[key] + signed(b[key] - a[key]) * part + 360) % 360
+  for (const key of NUMBERS) out[key] = a[key] + (b[key] - a[key]) * part
   return out
 }
