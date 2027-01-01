@@ -1,5 +1,7 @@
 # Hisab Hijriah
 
+**Open the app: https://hisab-hijriah.onrender.com**
+
 A web app that works out when each Hijri month starts. It runs entirely in the browser and has
 two methods:
 
