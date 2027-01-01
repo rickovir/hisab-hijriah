@@ -14,7 +14,7 @@ import { useT } from '../i18n.ts'
 import { LIMITS, toHash, YEARS, type Route } from '../route.ts'
 import { Gauge } from './Gauge.tsx'
 import { Compass } from './Hilal.tsx'
-import { HomeSky } from './HomeSky.tsx'
+import { HomeMap } from './HomeMap.tsx'
 import { Moon } from './Moon.tsx'
 import { MovingSky } from './MovingSky.tsx'
 import { useSeen } from './useSeen.ts'
@@ -32,7 +32,24 @@ const jump = (id: string) => () => {
   target?.scrollIntoView()
 }
 
+/** The main texts of a group, with the others folded under them. */
 function Texts({ items }: { items: Dalil[] }) {
+  const t = useT()
+  const more = items.filter((d) => d.more)
+  return (
+    <>
+      <Figures items={items.filter((d) => !d.more)} />
+      {more.length > 0 && (
+        <details className="more">
+          <summary>{HOME_TEXT[t.lang].more(more.length)}</summary>
+          <Figures items={more} />
+        </details>
+      )}
+    </>
+  )
+}
+
+function Figures({ items }: { items: Dalil[] }) {
   const t = useT()
   const h = HOME_TEXT[t.lang]
   return items.map((d) => (
@@ -68,7 +85,7 @@ export function Home({ route }: { route: Route }) {
   const t = useT()
   const h = HOME_TEXT[t.lang]
   const day = today()
-  const { year, rows, next } = useMemo(() => landingYear(day), [day])
+  const { year, rows, next, dates } = useMemo(() => landingYear(day), [day])
   const { place } = next
   const share = (degrees: number) => `${(degrees / 12) * 100}%`
   const heights = useMemo(() => exampleHeights(), [])
@@ -76,9 +93,9 @@ export function Home({ route }: { route: Route }) {
   const nextMonth = `${t.monthName(next.month)} ${t.hijri(next.year)}`
   const deg = (n: number) => `\u2066${n < 0 ? '−' : ''}${t.number(Math.abs(n))}°\u2069`
 
-  const steps: { href: string; picture: ReactNode }[] = [
+  const steps: { href?: string; picture: ReactNode }[] = [
     {
-      href: toHash(app),
+      // The settings are on every page, and the next step opens the first one.
       picture: (
         <div className="mini-settings">
           <span>{t.methods.classical}</span>
@@ -145,6 +162,9 @@ export function Home({ route }: { route: Route }) {
             <a className="call" href={toHash(app)}>
               {h.open}
             </a>
+            <button type="button" onClick={jump('map')}>
+              {h.toMap}
+            </button>
             <button type="button" onClick={jump('how')}>
               {h.toHow}
             </button>
@@ -156,6 +176,20 @@ export function Home({ route }: { route: Route }) {
       </section>
 
       <section className="next">
+        <div className="wide dates">
+          <h2>{h.dates}</h2>
+          <dl>
+            {dates.map((d) => (
+              <div key={d.month}>
+                <dt>
+                  {d.month === 10 ? t.events.fitr : d.month === 12 ? t.events.adha : t.events.ramadan} {t.hijri(d.year)}
+                </dt>
+                <dd>{t.fullDate(d.day)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>{h.notOfficial}</p>
+        </div>
         <div className="wide next-in">
           <MovingSky sky={next} label={`${h.seen(t.placeName(place))} ${t.altitude}: ${deg(next.altitude)}`} />
           <div>
@@ -173,78 +207,20 @@ export function Home({ route }: { route: Route }) {
                 </div>
               ))}
             </dl>
-            <p>{h.notOfficial}</p>
             <a href={toHash({ ...app, year: next.year, page: next.month })}>{h.details}</a>
           </div>
         </div>
       </section>
 
-      <section className="wide">
-        <h2>{h.aboutTitle}</h2>
-        <p className="intro">{h.about}</p>
-        <div className="methods-two">
-          {(['classical', 'ephemeris'] as const).map((method) => (
-            <div key={method}>
-              <h3>{t.methods[method]}</h3>
-              <p className="range">{h.range(...YEARS[method])}</p>
-              <dl>
-                {(['calc', 'limit', 'why'] as const).map((fact) => (
-                  <div key={fact}>
-                    <dt>{h.facts[fact]}</dt>
-                    <dd>{h.methods[method][fact]}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
-        </div>
-
-        <div className="compare">
-          <div>
-            <h3>{h.compareTitle}</h3>
-            {h.compare.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <figure>
-            <figcaption>{h.compareExample(`${t.monthName(EXAMPLE.month)} ${t.hijri(EXAMPLE.year)}`)}</figcaption>
-            {(
-              [
-                ['classical', DEFAULT_LIMIT, classicalHeightLimit(DEFAULT_LIMIT)],
-                ['ephemeris', MABIMS.altitude, MABIMS.altitude],
-              ] as const
-            ).map(([method, limit, at]) => (
-              <div key={method}>
-                <b>{t.methods[method]}</b>
-                <b>{deg(heights[method])}</b>
-                <span className="bar" aria-hidden="true">
-                  <span style={{ width: share(heights[method]) }} />
-                  <i style={{ insetInlineStart: share(at) }} />
-                </span>
-                <small>{h.limitAt(`\u2066${limit}°\u2069`)}</small>
-              </div>
-            ))}
-          </figure>
-        </div>
-
-        <details className="sources">
-          <summary>{h.sourcesTitle}</summary>
-          <p>{h.sourcesNote}</p>
-          <dl>
-            {SOURCES.map(({ topic, links }) => (
-              <div key={topic}>
-                <dt>{h.sources[topic]}</dt>
-                {links.map(([name, link]) => (
-                  <dd key={link}>
-                    <a href={link} target="_blank" rel="noreferrer">
-                      {name}
-                    </a>
-                  </dd>
-                ))}
-              </div>
-            ))}
-          </dl>
-        </details>
+      <section className="wide" id="map" tabIndex={-1}>
+        <h2>{h.mapTitle}</h2>
+        <p className="intro">{h.map(nextMonth)}</p>
+        <HomeMap year={next.year} month={next.month} />
+        <p>{h.mapNote}</p>
+        <p className="map-links">
+          <a href={toHash({ ...app, year: next.year, page: next.month, cities: true, world: true })}>{h.openMap}</a>
+          <a href={toHash({ ...app, year: next.year, page: next.month, cities: true })}>{h.openCities}</a>
+        </p>
       </section>
 
       <section className="wide" id="how" tabIndex={-1}>
@@ -257,11 +233,90 @@ export function Home({ route }: { route: Route }) {
                 {i + 1}. {h.steps[i].title}
               </h3>
               <p>{h.steps[i].text}</p>
-              <a href={href}>{h.stepLinks[i]}</a>
+              {href && <a href={href}>{h.stepLinks[i - 1]}</a>}
             </li>
           ))}
         </ol>
         <p className="intro">{h.pdf}</p>
+      </section>
+
+      <section className="wide methods">
+        <h2>{h.aboutTitle}</h2>
+        <p className="intro">{h.about}</p>
+        <div className="methods-two">
+          {(['classical', 'ephemeris'] as const).map((method) => (
+            <div key={method}>
+              <h3>{t.methods[method]}</h3>
+              <p className="range">{h.range(...YEARS[method])}</p>
+              <dl>
+                {(['calc', 'limit', 'use'] as const).map((fact) => (
+                  <div key={fact}>
+                    <dt>{h.facts[fact]}</dt>
+                    <dd>{h.methods[method][fact]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+
+        <details className="reasons">
+          <summary>{h.reasons}</summary>
+          <div className="methods-two">
+            {(['classical', 'ephemeris'] as const).map((method) => (
+              <div key={method}>
+                <h3>{`${t.methods[method]}: ${h.facts.why.toLocaleLowerCase(t.lang)}`}</h3>
+                <p>{h.methods[method].why}</p>
+              </div>
+            ))}
+          </div>
+          <div className="compare">
+            <div>
+              <h3>{h.compareTitle}</h3>
+              {h.compare.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <figure>
+              <figcaption>{h.compareExample(`${t.monthName(EXAMPLE.month)} ${t.hijri(EXAMPLE.year)}`)}</figcaption>
+              {(
+                [
+                  ['classical', DEFAULT_LIMIT, classicalHeightLimit(DEFAULT_LIMIT)],
+                  ['ephemeris', MABIMS.altitude, MABIMS.altitude],
+                ] as const
+              ).map(([method, limit, at]) => (
+                <div key={method}>
+                  <b>{t.methods[method]}</b>
+                  <b>{deg(heights[method])}</b>
+                  <span className="bar" aria-hidden="true">
+                    <span style={{ width: share(heights[method]) }} />
+                    <i style={{ insetInlineStart: share(at) }} />
+                  </span>
+                  <small>{h.limitAt(`\u2066${limit}°\u2069`)}</small>
+                </div>
+              ))}
+            </figure>
+          </div>
+
+          <div className="sources">
+            <h3>{h.sourcesTitle}</h3>
+            <p>{h.sourcesNote}</p>
+            <dl>
+              {SOURCES.map(({ topic, links }) => (
+                <div key={topic}>
+                  <dt>{h.sources[topic]}</dt>
+                  {links.map(([name, link]) => (
+                    <dd key={link}>
+                      <a href={link} target="_blank" rel="noreferrer">
+                        {name}
+                      </a>
+                    </dd>
+                  ))}
+                </div>
+              ))}
+            </dl>
+          </div>
+        </details>
       </section>
 
       <section className="texts" id="dalil" tabIndex={-1}>
@@ -279,32 +334,16 @@ export function Home({ route }: { route: Route }) {
             </div>
           </div>
 
-          {OCCASIONS.map(({ month, dalil }) => {
-            const sky = rows[month - 1]
-            const name = `${t.monthName(month)} ${t.hijri(sky.year)}`
-            const evening = t.fullDate(sky.evening)
-            const before = t.monthName(month - 1)
-            const days = rows[month - 2].days ?? 30
-            const caption = sky.visible
-              ? h.skyMeets(name, evening, deg(sky.altitude))
-              : sky.lag <= 0
-                ? h.skySet(name, evening, before, days)
-                : h.skyLow(name, evening, deg(sky.altitude), before, days)
-            return (
-              <div className="occasion" key={month}>
-                <div>
-                  <h3>{h.occasions[month]}</h3>
-                  <div className="hilal">
-                    <HomeSky sky={sky} label={caption} plain />
-                  </div>
-                  <p>{caption}</p>
-                </div>
-                <div>
-                  <Texts items={dalil} />
-                </div>
+          {OCCASIONS.map(({ month, dalil }) => (
+            <div className="occasion" key={month}>
+              <div>
+                <h3>{h.occasions[month]}</h3>
               </div>
-            )
-          })}
+              <div>
+                <Texts items={dalil} />
+              </div>
+            </div>
+          ))}
 
           <div className="occasion">
             <div>

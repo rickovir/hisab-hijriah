@@ -10,13 +10,12 @@ const HEIGHT = 270
 interface Props {
   sky: Sky
   label: string
-  plain?: boolean
   /** How far the evening has gone: 0 is sunset, 1 is moonset. */
   share?: number
 }
 
 /** The western sky for the landing page: the calculated position and the height limit. */
-export function HomeSky({ sky, label, plain, share = 0 }: Props) {
+export function HomeSky({ sky, label, share = 0 }: Props) {
   const t = useT()
   const glow = useId()
   const v = hilalView(sky)
@@ -54,20 +53,16 @@ export function HomeSky({ sky, label, plain, share = 0 }: Props) {
       <rect className="ground" y={Y(0)} width={WIDTH} height={HEIGHT - Y(0)} />
       <circle className="sun-disc" cx={X(sky.sunAzimuth)} cy={Y(sky.sunAltitude)} r="13" opacity={Math.max(0, 1 - share * 4)} />
       <line className="limit" x1="0" x2={WIDTH} y1={Y(MABIMS.altitude)} y2={Y(MABIMS.altitude)} />
-      {!plain && (
-        <text className="in-sky limit-text" x={side > 0 ? 14 : WIDTH - 14} y={Y(MABIMS.altitude) - 9} textAnchor={side > 0 ? 'start' : 'end'}>
-          {words(t.hilal.limit(deg(MABIMS.altitude)))}
-        </text>
-      )}
+      <text className="in-sky limit-text" x={side > 0 ? 14 : WIDTH - 14} y={Y(MABIMS.altitude) - 9} textAnchor={side > 0 ? 'start' : 'end'}>
+        {words(t.hilal.limit(deg(MABIMS.altitude)))}
+      </text>
       {v.up && <polyline className="path" points={v.path.map((p) => `${X(p.azimuth)},${Y(p.altitude)}`).join(' ')} />}
       <g className={v.up ? undefined : 'below'}>
         <Crescent x={x} y={y} r={13} lit={v.lit} tilt={v.tilt} thin={3.5} />
       </g>
-      {!plain && (
-        <text className="in-sky" x={x + side * 24} y={y + 6} textAnchor={side > 0 ? 'start' : 'end'}>
-          {words(`${v.up ? t.hilal.moon : t.hilal.moonDown}${t.comma}${deg(Math.abs(moon.altitude) < 0.05 ? 0 : moon.altitude).replace('-', '−')}`)}
-        </text>
-      )}
+      <text className="in-sky" x={x + side * 24} y={y + 6} textAnchor={side > 0 ? 'start' : 'end'}>
+        {words(`${v.up ? t.hilal.moon : t.hilal.moonDown}${t.comma}${deg(Math.abs(moon.altitude) < 0.05 ? 0 : moon.altitude).replace('-', '−')}`)}
+      </text>
     </svg>
   )
 }

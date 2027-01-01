@@ -93,7 +93,8 @@ interface Props {
   shapes: ReturnType<typeof useShapes>
   rule: Rule
   picked: Spot
-  onPick: (spot: Spot) => void
+  /** Nothing where the map is only a picture, as on the landing page. */
+  onPick?: (spot: Spot) => void
   part?: keyof typeof PARTS
 }
 
@@ -122,7 +123,7 @@ export function WorldMap({ shapes, rule, picked, onPick, part }: Props) {
     const longitude = west + ((e.clientX - box.left) / box.width) * (east - west)
     const latitude = NORTH - ((e.clientY - box.top) / box.height) * 2 * NORTH
     const inside = (n: number, limit: number) => Math.round(Math.min(limit, Math.max(-limit, n)) * 10) / 10
-    onPick({ longitude: inside(longitude, 180), latitude: inside(latitude, NORTH) })
+    onPick?.({ longitude: inside(longitude, 180), latitude: inside(latitude, NORTH) })
   }
 
   const worst = zonesOf(rule).at(-1)![0]
@@ -134,7 +135,7 @@ export function WorldMap({ shapes, rule, picked, onPick, part }: Props) {
       direction="ltr"
       role="img"
       aria-label={part ? `${t.world.map} ${t.world[part]}.` : t.world.map}
-      onClick={pick}
+      onClick={onPick && pick}
     >
       <Patterns id={id} />
       {shapes && (

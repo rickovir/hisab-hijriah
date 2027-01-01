@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { MABIMS, type Spot } from '../ephemeris/calc.ts'
-import { RULES, sightingOn, stateOf, zonesOf, type Rule, type SpotState } from '../ephemeris/visibility.ts'
+import { RULES, zonesOf, type Rule, type SpotState } from '../ephemeris/visibility.ts'
 import { WORLD_PLACES, worldEvenings } from '../ephemeris/world.ts'
 import { placeOf } from '../calendar.ts'
 import { useT } from '../i18n.ts'
@@ -10,14 +10,11 @@ import { PrintButton } from './PrintButton.tsx'
 import { AreaSwitch } from './Tabs.tsx'
 import { useWorldGrid } from './useWorldGrid.ts'
 import { useShapes } from './useShapes.ts'
+import { seenFrom, worldSummary } from './worldSummary.ts'
 import { LimitMark, WorldMap, ZoneMark } from './WorldMap.tsx'
 
 const RULE_NAMES = Object.keys(RULES) as Rule[]
 const DIGITS: Record<Rule, number> = { odeh: 2, yallop: 3 }
-/** How the summary sentence speaks of each zone. */
-const GROUPS = ['eye', 'maybe', 'aid', 'none'] as const
-const groupOf = (rule: Rule, state: SpotState): (typeof GROUPS)[number] =>
-  state === 'A' ? 'eye' : state === 'B' ? 'maybe' : state === 'C' || (rule === 'yallop' && state === 'D') ? 'aid' : 'none'
 
 /** One month on a world map: where the crescent can be seen on one evening. */
 export function WorldPage({ route, title }: { route: Route; title: string }) {
@@ -34,20 +31,11 @@ export function WorldPage({ route, title }: { route: Route; title: string }) {
   /** Nothing when the map itself was tapped. */
   const named = tapped ? WORLD_PLACES.find((p) => p === tapped) : placeOf(route)
 
-  const see = <S extends Spot>(spot: S) => {
-    const s = sightingOn(evening, spot, conjunction)
-    return { ...s, state: stateOf(rule, s.values[rule], s.sky.lag, s.age) }
-  }
-  const places = WORLD_PLACES.map(see)
-  const here = see(picked)
+  const { places, summary } = worldSummary(t, evening, conjunction, rule)
+  const here = seenFrom(picked, evening, conjunction, rule)
 
   const stateText = (state: SpotState) =>
     state === 'set' ? w.setState : state === 'early' ? w.earlyState : (w.zones[rule] as Record<string, string>)[state]
-  const list = new Intl.ListFormat(t.lang)
-  const parts = GROUPS.flatMap((group) => {
-    const names = places.filter((s) => groupOf(rule, s.state) === group).map((s) => t.placeName(s.sky.place))
-    return names.length ? w[group](list.format(names)) : []
-  })
 
   const degrees = (n: number, digits = 1) => signedNumber(Math.abs(n), digits, t.number).replace('\u2069', '°\u2069')
   const limit = (n: number) => degrees(n, String(n).split('.')[1]?.length ?? 0)
@@ -109,7 +97,7 @@ export function WorldPage({ route, title }: { route: Route; title: string }) {
       </div>
 
       <p className="cities-count">
-        {w.summary(t.fullDate(evening), w.rules[rule], parts.join(t.lang === 'ar' ? '؛ ' : '; '))}
+        {summary}
       </p>
       <p>{w.skies}</p>
       <p>{w.when(`${t.fullDate(Math.floor(conjunction / 24))}${t.comma}${t.time(Math.round(conjunction * 60))}`, t.fullDate(usual))}</p>

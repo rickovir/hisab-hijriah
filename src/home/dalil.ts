@@ -19,6 +19,8 @@ export interface Dalil {
   meaning: Words
   /** Who graded the hadith and how, where the page shows it. */
   grade?: Words
+  /** Shown only after the reader opens the rest of its group. */
+  more?: true
 }
 
 const quran = (id: string, ar: string, en: string, surah: number, verse: number) => ({
@@ -56,6 +58,7 @@ export const GENERAL: Dalil[] = [
   },
   {
     arabic: 'وَٱلْقَمَرَ قَدَّرْنَـٰهُ مَنَازِلَ حَتَّىٰ عَادَ كَٱلْعُرْجُونِ ٱلْقَدِيمِ',
+    more: true,
     ...quran('Yasin', 'يس', 'Ya-Sin', 36, 39),
     meaning: {
       id: 'Bulan melewati tahap-tahapnya sampai kembali tipis seperti tangkai kurma yang tua.',
@@ -65,6 +68,7 @@ export const GENERAL: Dalil[] = [
   },
   {
     arabic: 'ٱلشَّمْسُ وَٱلْقَمَرُ بِحُسْبَانٍ',
+    more: true,
     ...quran('Ar-Rahman', 'الرحمن', 'Ar-Rahman', 55, 5),
     meaning: {
       id: 'Matahari dan bulan beredar menurut perhitungan.',
@@ -81,6 +85,7 @@ export const OCCASIONS: { month: 9 | 10 | 12; dalil: Dalil[] }[] = [
     dalil: [
       {
         arabic: '… فَمَن شَهِدَ مِنكُمُ ٱلشَّهْرَ فَلْيَصُمْهُ …',
+        more: true,
         ...quran('Al-Baqarah', 'البقرة', 'Al-Baqarah', 2, 185),
         meaning: {
           id: 'Siapa yang hadir pada bulan Ramadhan hendaknya berpuasa.',
@@ -104,6 +109,7 @@ export const OCCASIONS: { month: 9 | 10 | 12; dalil: Dalil[] }[] = [
     dalil: [
       {
         arabic: '… وَلِتُكْمِلُوا۟ ٱلْعِدَّةَ وَلِتُكَبِّرُوا۟ ٱللَّهَ عَلَىٰ مَا هَدَىٰكُمْ …',
+        more: true,
         ...quran('Al-Baqarah', 'البقرة', 'Al-Baqarah', 2, 185),
         meaning: {
           id: 'Sempurnakan bilangan harinya, lalu agungkan Allah atas petunjuk-Nya.',
@@ -122,6 +128,7 @@ export const OCCASIONS: { month: 9 | 10 | 12; dalil: Dalil[] }[] = [
       },
       {
         arabic: 'اخْتَلَفَ النَّاسُ فِي آخِرِ يَوْمٍ مِنْ رَمَضَانَ فَقَدِمَ أَعْرَابِيَّانِ فَشَهِدَا عِنْدَ رَسُولِ اللَّهِ صلى الله عليه وسلم بِاللَّهِ لأَهَلاَّ الْهِلاَلَ أَمْسِ عَشِيَّةً فَأَمَرَ رَسُولُ اللَّهِ صلى الله عليه وسلم النَّاسَ أَنْ يُفْطِرُوا',
+        more: true,
         source: { id: 'HR Abu Dawud 2339', en: 'Abu Dawud 2339', ar: 'أبو داود 2339' },
         link: 'https://sunnah.com/abudawud:2339',
         meaning: {
@@ -152,6 +159,7 @@ export const OCCASIONS: { month: 9 | 10 | 12; dalil: Dalil[] }[] = [
       },
       {
         arabic: 'الصَّوْمُ يَوْمَ تَصُومُونَ وَالْفِطْرُ يَوْمَ تُفْطِرُونَ وَالأَضْحَى يَوْمَ تُضَحُّونَ',
+        more: true,
         source: { id: 'HR Tirmidzi 697', en: 'Tirmidhi 697', ar: 'الترمذي 697' },
         link: 'https://sunnah.com/tirmidhi:697',
         grade: {

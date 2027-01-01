@@ -408,6 +408,11 @@ main > .hilal + .sheet .sheet-head { display: none; }
 .home .hero button:hover { color: var(--on); }
 
 .home .next { background: var(--deep); color: #fff; }
+.home .dates { padding-top: 56px; }
+.home .dates dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 40px; }
+.home .next .dates dl > div { display: block; padding: 12px 0 0; border: 0; border-top: 2px solid var(--on); }
+.home .next .dates dd { text-align: start; font-size: 1.35rem; line-height: 1.3; }
+.home .next .dates > p { margin-bottom: 0; }
 .home .next-in { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px 56px; align-items: center; padding-block: 56px; }
 .home .next h2 { color: #fff; margin-bottom: 14px; }
 .home .next dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #ffffff2e; }
@@ -418,12 +423,22 @@ main > .hilal + .sheet .sheet-head { display: none; }
 .home .next .sky-foot p { flex: 1 1 200px; margin: 0; font-size: 0.95rem; }
 .home .sky-foot button { min-height: 44px; padding: 0 14px; border: 1px solid #8fb0ba; border-radius: 6px; background: none; color: #fff; }
 .home .sky-foot button:hover { border-color: var(--on); color: var(--on); }
-.home .next a { color: var(--on); }
+.home .next a { display: inline-block; padding: 12px 0; color: var(--on); }
 .home .home-sky { border-radius: 8px; }
 .home .home-sky text { font-size: 15px; }
 .home .next .sky { fill: #0b2832; }
 .home .below { opacity: 0.45; }
 
+.home .home-map { margin: 24px 0 12px; }
+.home .home-map svg.world-map { cursor: default; }
+.home .home-map figcaption { margin-top: 12px; }
+.home .home-map > p { max-width: 80ch; margin-bottom: 12px; font-size: 1.1rem; }
+.home .home-map figure { margin-bottom: 16px; }
+.home .map-wait { aspect-ratio: 960 / 400; background: var(--wash); }
+.home .map-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 10px; }
+.home .map-links a { padding: 10px 0; font-weight: 650; }
+
+.home > section.methods { padding-top: 0; }
 .home .methods-two { display: grid; grid-template-columns: 1fr 1fr; margin-top: 32px; }
 .home .methods-two > div + div { padding-inline-start: 40px; border-inline-start: 1px solid var(--line); }
 .home .methods-two > div:first-child { padding-inline-end: 40px; }
@@ -443,9 +458,12 @@ main > .hilal + .sheet .sheet-head { display: none; }
 .home .compare .bar span { display: block; height: 100%; border-radius: 3px; background: var(--deep); }
 .home .compare .bar i { position: absolute; inset-block: -6px; width: 3px; background: #a5281f; }
 .home .compare small { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
-.home .sources { margin-top: 24px; }
-.home .sources summary { width: fit-content; padding: 10px 0; font-weight: 650; cursor: pointer; }
-.home .sources summary:hover { color: var(--link); }
+.home .reasons { margin-top: 24px; }
+.home .reasons .methods-two, .home .reasons .compare { margin-top: 24px; }
+.home .reasons .methods-two h3 { font-size: 1.2rem; }
+.home .sources { margin-top: 28px; }
+.home .reasons summary, .home .more summary { width: fit-content; padding: 10px 0; font-weight: 650; cursor: pointer; }
+.home .reasons summary:hover, .home .more summary:hover { color: var(--link); }
 .home .sources dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 28px; margin-top: 14px; }
 .home .sources dt { font-weight: 700; color: var(--deep); }
 .home .sources dd { padding: 3px 0; }
@@ -474,9 +492,9 @@ main > .hilal + .sheet .sheet-head { display: none; }
 .home .texts { background: var(--wash); padding-block: 72px; }
 .home .review { max-width: 68ch; margin: 16px 0 0; padding: 14px 18px; border-radius: 6px; background: #fff; }
 .home .occasion { display: grid; grid-template-columns: 300px 1fr; gap: 24px 64px; margin-top: 56px; padding-top: 28px; border-top: 2px solid var(--deep); }
+.home .more .dalil:first-of-type { margin-top: 20px; }
 .home .occasion > div:first-child p { margin-top: 10px; color: var(--muted); }
 .home .occasion h3 { font-size: 1.45rem; color: var(--deep); }
-.home .occasion .hilal { margin-top: 14px; }
 .home .dalil { margin: 0 0 36px; }
 .home .occasion > div > .dalil:last-child { margin-bottom: 0; }
 .home .dalil blockquote { margin: 0 0 10px; font-family: 'Scheherazade New', 'Sakkal Majalla', serif; font-size: clamp(1.7rem, 2.6vw, 2.1rem); line-height: 1.95; color: var(--deep); }
@@ -507,9 +525,11 @@ main > .hilal + .sheet .sheet-head { display: none; }
 @media (max-width: 760px) {
   .home .wide { padding-inline: 16px; }
   .home > section.wide, .home .texts { padding-block: 48px; }
-  .home .next-in, .home .occasion, .home .faq, .home .views, .home .methods-two, .home .compare, .home .sources dl { grid-template-columns: 1fr; }
+  .home .next-in, .home .dates dl, .home .occasion, .home .faq, .home .views, .home .methods-two, .home .compare, .home .sources dl { grid-template-columns: 1fr; }
   .home .compare { padding: 24px 20px; }
   .home .next-in { padding-block: 32px; }
+  .home .dates { padding-top: 32px; }
+  .home .map-wait { aspect-ratio: 533 / 400; }
   .home .hero { min-height: 640px; }
   .home .hero p { font-size: 1.15rem; }
   .home .home-sky text { font-size: 19px; }
@@ -519,6 +539,9 @@ main > .hilal + .sheet .sheet-head { display: none; }
 }
 @media (max-width: 520px) {
   .home .steps-four { grid-template-columns: 1fr; }
+  .home .picture { height: 140px; }
+  .home .mini-compass { width: 116px; }
+  .home .hero .call { width: 100%; justify-content: center; }
 }
 
 /* Motion on the landing page. The verses and hadiths stay still, so they are easy to read. */

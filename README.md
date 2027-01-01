@@ -30,7 +30,7 @@ tested, built and published. If a test fails, the version already online stays.
 
 | Address | Page |
 |---|---|
-| `#/` or empty | Landing page: what the app is, how to use it, verses and hadiths, questions |
+| `#/` or empty | Landing page: next important dates, a small world map, how to use the app, methods, verses and hadiths, questions |
 | `#/1448` | Year report, like sheet `Tahunan` |
 | `#/1448/calendar` | The year on one A4 page, with important days |
 | `#/1448/wall` | Wall calendar, 12 A4 pages with the moon and Javanese market days |
@@ -66,6 +66,7 @@ day. `rule=yallop` uses Yallop's rule in place of Odeh's.
 - `src/ephemeris/world.ts`: the world map's evenings, places and grid of points
 - `src/ui/WorldPage.tsx`, `src/ui/WorldMap.tsx`, `src/ui/useShapes.ts` and `src/ui/useWorldGrid.ts`:
   the world map. The grid is calculated in short pieces, so the page stays responsive
+- `src/ui/HomeMap.tsx` and `src/ui/worldSummary.ts`: the small map on the landing page, and the sentence both maps share
 - `src/map/contour.ts` and `src/map/letters.ts`: turn the grid into smooth zone edges, and find room
   for each zone's letter
 - `src/map/world.svg`: the coastline, also made by `scripts/make-map.mjs`
@@ -73,9 +74,9 @@ day. `rule=yallop` uses Yallop's rule in place of Odeh's.
 - `src/ui/Home.tsx` and `src/ui/HomeSky.tsx`: the landing page and its sky drawings
 - `src/ui/MovingSky.tsx` and `src/ui/useSeen.ts`: the crescent's movement to moonset, and starting motion when a part is in view
 - `src/home/text.ts`: the landing page's text in all three languages
-- `src/home/dalil.ts`: the verses and hadiths, with sources, grades, numbering and short meanings
+- `src/home/dalil.ts`: the verses and hadiths, with sources, grades, numbering and short meanings. `more: true` keeps a text folded until the reader opens it
 - `src/home/methods.ts`: sources for the two methods, and the example that compares their heights
-- `src/home/next.ts`: finds the next Ramadan, Shawwal or Dhu al-Hijjah for the landing page
+- `src/home/next.ts`: finds the next important month and dates for the landing page
 - `src/calendar.ts`: calendar months, important days, market days and moon shapes for both methods
 - `src/i18n.ts`: Indonesian and English text, and all date and number formats
 - `src/i18n.ar.ts`: Arabic text. The app switches to right-to-left when Arabic is chosen
