@@ -6,8 +6,8 @@ A web app that works out when each Hijri month starts. It runs entirely in the b
 two methods:
 
 - **Classical** (hisab taqribi), from `cariburujbulan-corrected.xlsx`, for 1392 to 1480 H. The
-  calculation follows *Sullam an-Nayyirain* by Guru Muhammad Mansur (1925), and the default limit
-  of 7° follows Habib Utsman bin Yahya. Guru Mansur himself accepted sightings below 7°
+  calculation follows *Taqwim an-Nayyirain*, by Guru Abdul Majid of Pekojan according to Jakarta
+  Islamic Centre. The default limit of 7° follows Habib Utsman bin Yahya
 - **Ephemeris**, following the steps of Kemenag's *Ephemeris Hisab Rukyat*, for 1000 to 1600 H.
   The sun and moon data are **calculated by the app, not official Kemenag data**.
 

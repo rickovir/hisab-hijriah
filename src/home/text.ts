@@ -29,7 +29,7 @@ const id = {
   facts: { calc: 'Cara hitung', limit: 'Batas', why: 'Alasan batas', use: 'Cocok untuk' },
   methods: {
     classical: {
-      calc: 'Mengikuti kitab Sullam an-Nayyirain karya Guru Muhammad Mansur dari Jembatan Lima, Jakarta (1344 H / 1925 M). Angkanya dijumlahkan dari tabel, seperti hisab dengan tangan. Tinggi hilal adalah setengah dari lama waktu antara ijtimak dan magrib: 12 jam menjadi 6°.',
+      calc: 'Mengikuti kitab Taqwim an-Nayyirain. Menurut Jakarta Islamic Centre, kitab berbahasa Arab-Melayu ini karya Guru Abdul Majid dari Pekojan, Jakarta. Angkanya dijumlahkan dari tabel, seperti hisab dengan tangan. Tinggi hilal adalah setengah dari lama waktu antara ijtimak dan magrib: 12 jam menjadi 6°.',
       limit: '7°, mengikuti Habib Utsman bin Yahya, Mufti Betawi (1822–1913), dalam Tamyiz al-Haqq dan Iqazh an-Niyam.',
       why: 'Menurut Habib Utsman, di bawah 7° hilal terlalu kecil dan terlalu dekat dengan matahari, sehingga kesaksian melihatnya tidak diterima. Dalam sebagian keadaan, hilal baru terlihat pada 8° atau lebih.',
       use: 'Mempelajari atau memeriksa hisab dengan tabel.',
@@ -46,7 +46,7 @@ const id = {
   compareTitle: 'Mengapa 7° dan 3° tidak bisa dibandingkan langsung',
   compare: [
     'Kedua batas itu dipakai pada hitungan yang berbeda. Metode tabel biasanya memberi tinggi hilal yang lebih besar. Untuk tahun 1440 sampai 1460 H di Jakarta, hasilnya rata-rata 2,3° lebih tinggi daripada Ephemeris di aplikasi ini.',
-    'Ulama juga berbeda pendapat tentang 7°. Guru Mansur sendiri berpendapat bahwa hilal bisa dilihat di bawah 7°. Karena itu hitungan dan batasnya disebut terpisah di sini, dan Anda bisa mengubah batasnya.',
+    'Cara hitung dan batas 7° disebut terpisah di sini, karena sumber yang kami pakai untuk keduanya berbeda. Anda bisa mengubah batasnya.',
     'Lembar kerja asal aplikasi ini mengalikan tinggi hilal dengan 1°05′ sebelum membandingkannya dengan 7, dan aplikasi mengikutinya. Jadi pada tinggi hilalnya sendiri, batas metode Klasik sekitar 6°28′.',
   ],
   compareExample: (month: string) => `Tinggi hilal ${month} di Jakarta, pada malam yang sama`,
@@ -54,7 +54,7 @@ const id = {
   reasons: 'Alasan batas dan sumbernya',
   sourcesTitle: 'Sumber penjelasan metode',
   sourcesNote: 'Kitab aslinya belum kami baca langsung. Penjelasan di atas diambil dari kajian dan kutipan berikut.',
-  sources: { sullam: 'Sullam an-Nayyirain', seven: 'Batas 7°', mabims: 'Kriteria MABIMS' },
+  sources: { taqwim: 'Taqwim an-Nayyirain', seven: 'Batas 7°', mabims: 'Kriteria MABIMS' },
 
   howTitle: 'Cara memakai',
   steps: [
@@ -130,7 +130,7 @@ const en: HomeText = {
   facts: { calc: 'How it calculates', limit: 'Limit', why: 'Reason for the limit', use: 'Good for' },
   methods: {
     classical: {
-      calc: 'Follows the book Sullam an-Nayyirain by Guru Muhammad Mansur of Jembatan Lima, Jakarta (1344 H / 1925 CE). The numbers are added up from tables, as it is done by hand. The crescent height is half the time between the conjunction and sunset: 12 hours gives 6°.',
+      calc: 'Follows the book Taqwim an-Nayyirain. According to Jakarta Islamic Centre, this Arabic-Malay book is by Guru Abdul Majid of Pekojan, Jakarta. The numbers are added up from tables, as it is done by hand. The crescent height is half the time between the conjunction and sunset: 12 hours gives 6°.',
       limit: '7°, following Habib Uthman bin Yahya, Mufti of Batavia (1822–1913), in Tamyiz al-Haqq and Iqazh an-Niyam.',
       why: 'In the view of Habib Uthman, below 7° the crescent is too small and too close to the sun, so testimony of seeing it is not accepted. In some conditions it is only visible at 8° or more.',
       use: 'Studying or checking calculation from tables.',
@@ -147,7 +147,7 @@ const en: HomeText = {
   compareTitle: 'Why 7° and 3° cannot be compared directly',
   compare: [
     'The two limits belong to different calculations. The table method usually gives a greater crescent height. For the years 1440 to 1460 H in Jakarta, it is on average 2.3° higher than Ephemeris in this app.',
-    'Scholars also differ about 7°. Guru Mansur himself held that the crescent can be seen below 7°. That is why the calculation and the limit are credited separately here, and you can change the limit.',
+    'The calculation and the 7° limit are credited separately here, because our sources for them are different. You can change the limit.',
     'The worksheet this app is based on multiplies the crescent height by 1°05′ before comparing it with 7, and the app does the same. So on the height itself, the Classical limit is about 6°28′.',
   ],
   compareExample: (month) => `Crescent height for ${month} in Jakarta, on the same evening`,
@@ -155,7 +155,7 @@ const en: HomeText = {
   reasons: 'Reasons for the limits, and sources',
   sourcesTitle: 'Sources for the methods',
   sourcesNote: 'We have not read the original books directly. The explanation above comes from these studies and the passages they quote.',
-  sources: { sullam: 'Sullam an-Nayyirain', seven: 'The 7° limit', mabims: 'The MABIMS criteria' },
+  sources: { taqwim: 'Taqwim an-Nayyirain', seven: 'The 7° limit', mabims: 'The MABIMS criteria' },
 
   howTitle: 'How to use it',
   steps: [
@@ -230,7 +230,7 @@ const ar: HomeText = {
   facts: { calc: 'طريقة الحساب', limit: 'الحد', why: 'سبب الحد', use: 'تناسب' },
   methods: {
     classical: {
-      calc: 'تتبع كتاب «سلم النيرين» للشيخ محمد منصور من جمباتن ليما في جاكرتا (1344 هـ / 1925 م). تُجمع الأرقام من الجداول كما يُجرى الحساب باليد. وارتفاع الهلال نصف المدة بين الاقتران والمغرب: 12 ساعة تعطي 6°.',
+      calc: 'تتبع كتاب «تقويم النيرين». وهو كتاب بالعربية الملايوية من تأليف الشيخ عبد المجيد من بكوجان في جاكرتا، بحسب Jakarta Islamic Centre. تُجمع الأرقام من الجداول كما يُجرى الحساب باليد. وارتفاع الهلال نصف المدة بين الاقتران والمغرب: 12 ساعة تعطي 6°.',
       limit: '7°، اتباعًا للحبيب عثمان بن يحيى مفتي بتاوي (1822–1913 م) في كتابيه «تمييز الحق» و«إيقاظ النيام».',
       why: 'يرى الحبيب عثمان أن الهلال دون 7° صغير جدًا وقريب جدًا من الشمس، فلا تُقبل الشهادة برؤيته. وفي بعض الأحوال لا يُرى إلا على 8° أو أكثر.',
       use: 'دراسة الحساب بالجداول أو مراجعته.',
@@ -247,7 +247,7 @@ const ar: HomeText = {
   compareTitle: 'لماذا لا تصح المقارنة المباشرة بين 7° و3°',
   compare: [
     'كل حد منهما يخص حسابًا مختلفًا. وطريقة الجداول تعطي عادةً ارتفاعًا أكبر للهلال. فللسنوات من 1440 إلى 1460 هـ في جاكرتا يزيد ارتفاعها على الإفيميريس في هذا التطبيق 2.3° في المتوسط.',
-    'واختلف العلماء أيضًا في حد 7°. فالشيخ محمد منصور نفسه يرى أن الهلال يمكن أن يُرى دون 7°. لذلك نذكر هنا مصدر الحساب ومصدر الحد منفصلين، ويمكنك تغيير الحد.',
+    'نذكر هنا مصدر الحساب ومصدر حد 7° منفصلين، لأن مصادرنا لكل منهما مختلفة. ويمكنك تغيير الحد.',
     'ورقة العمل التي بُني عليها التطبيق تضرب ارتفاع الهلال في 1°05′ قبل مقارنته بالعدد 7، والتطبيق يفعل ذلك أيضًا. فيكون حد الطريقة الكلاسيكية على الارتفاع نفسه نحو 6°28′.',
   ],
   compareExample: (month) => `ارتفاع هلال ${month} في جاكرتا، في الليلة نفسها`,
@@ -255,7 +255,7 @@ const ar: HomeText = {
   reasons: 'أسباب الحدود ومصادرها',
   sourcesTitle: 'مصادر شرح الطريقتين',
   sourcesNote: 'لم نطلع على الكتب الأصلية مباشرة. والشرح أعلاه مأخوذ من الدراسات الآتية وما نقلته من نصوص.',
-  sources: { sullam: 'سلم النيرين', seven: 'حد 7°', mabims: 'معيار MABIMS' },
+  sources: { taqwim: 'تقويم النيرين', seven: 'حد 7°', mabims: 'معيار MABIMS' },
 
   howTitle: 'طريقة الاستعمال',
   steps: [

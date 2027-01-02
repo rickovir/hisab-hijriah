@@ -3,16 +3,15 @@ import { calculateYear, MABIMS } from '../ephemeris/calc.ts'
 import { DEFAULT_PLACE } from '../ephemeris/places.ts'
 
 /**
- * Studies that describe the two methods. The books themselves (Sullam an-Nayyirain, Tamyiz al-Haqq and
+ * Studies that describe the two methods. The books themselves (Taqwim an-Nayyirain, Tamyiz al-Haqq and
  * Iqazh an-Niyam) were not read directly: what the page says about them comes from these pages.
  */
-export const SOURCES: { topic: 'sullam' | 'seven' | 'mabims'; links: [string, string][] }[] = [
+export const SOURCES: { topic: 'taqwim' | 'seven' | 'mabims'; links: [string, string][] }[] = [
   {
-    topic: 'sullam',
+    topic: 'taqwim',
     links: [
-      ['Jurnal al-Tamaddun 11(1), 2016', 'https://borneojournal.um.edu.my/index.php/JAT/article/download/8694/6182/18064'],
-      ['UIN Walisongo, Bab IV', 'https://eprints.walisongo.ac.id/id/eprint/6764/5/BAB%20IV.pdf'],
-      ['NU Online', 'https://www.nu.or.id/fragmen/guru-mansur-ahli-falak-dari-jembatan-lima-CW2rf'],
+      ['Jakarta Islamic Centre', 'https://islamic-center.or.id/sejarah-dan-perkembangan-rukyatul-hilal-di-betawi/'],
+      ['NU Online Jakarta', 'https://jakarta.nu.or.id/literatur/jejak-dedikasi-guru-madjid-dalam-menyebarkan-dakwah-islam-di-tanah-betawi-9dAC2'],
     ],
   },
   {
